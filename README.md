@@ -19,7 +19,7 @@ Here, AI only recognises the situation; every instruction is copied word for wor
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     W([Bystander]) -->|message or button| C[Caddy<br/>HTTPS]
     C --> A[FastAPI<br/>JWT, rate limit]
     A --> P[Presidio<br/>masks names, phones, emails]
