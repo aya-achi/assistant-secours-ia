@@ -91,6 +91,21 @@ def test_seuil_et_mesures():
     assert m["par_scenario"]["avc"] == (1, 2)
 
 
+def test_messages_ecrits_par_une_humaine(tmp_path):
+    """Fichier rempli dans Excel (points-virgules), usage et origine laissés vides."""
+    chemin = tmp_path / "reels.csv"
+    entete = "id;langue;ecriture;usage;scenario;message;origine\n"
+    chemin.write_text(entete + ";fr;;;avc;sa bouche tombe, vite;\n;Darija;;reglage;INCONNU;سلام;\n;;;;;;\n", encoding="utf-8-sig")
+    lignes = run_eval.lire_reels(chemin)
+    assert [(x["id"], x["langue"], x["usage"], x["origine"]) for x in lignes] == [
+        ("reel-01", "fr", "test", run_eval.HUMAINE), ("reel-02", "darija", "test", run_eval.HUMAINE),
+    ]
+    chemin.write_text(entete + ";fr;;;AVC !;x;\n", encoding="utf-8-sig")
+    with pytest.raises(SystemExit, match="message 1"):
+        run_eval.lire_reels(chemin)
+    run_eval.lire_reels(RACINE / "eval" / "messages_reels.csv")  # le vrai fichier reste lisible
+
+
 def test_darija_attend_la_relecture():
     assert not run_eval.darija_relue([{"relu": "oui"}, {"relu": ""}])
     assert run_eval.darija_relue([{"relu": "oui"}, {"relu": "Oui "}])

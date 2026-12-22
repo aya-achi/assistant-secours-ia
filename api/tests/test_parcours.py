@@ -230,7 +230,7 @@ def test_sortie_llm_invalide_reponse(contenu):
 
 def test_sortie_llm_valide_est_acceptee():
     llm = faux_ollama('{"scenario": "arret_cardiaque", "entites": {"mecanisme": "chute", "localisation": null, "symptomes": []}}')
-    resultat = llm.classer_scenario("il tombe")
+    resultat = llm.classer_scenario("il a fait une chute")
     assert resultat.scenario is Scenario.ARRET_CARDIAQUE and resultat.entites.mecanisme == "chute"
     assert faux_ollama('{"etiquette": "OUI"}').classer_reponse("oui", [Etiquette.OUI, Etiquette.NON]) is Etiquette.OUI
 

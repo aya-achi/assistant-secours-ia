@@ -4,7 +4,9 @@
     (b) similarite  : phrase d'exemple la plus proche (bge-m3 + Qdrant). Abstention sous un seuil.
 
 Le seuil de (b) est réglé sur les messages « reglage » ; les scores ne portent que sur les messages « test ».
-La darija n'entre dans le calcul qu'une fois chaque ligne relue (colonne relu = oui).
+Trois sources : messages.csv et messages_darija.csv (synthétiques), messages_reels.csv (écrits par une humaine,
+sans avoir vu les phrases d'exemple : toujours « test », jamais utilisés pour régler le seuil).
+La darija synthétique n'entre dans le calcul qu'une fois chaque ligne relue (colonne relu = oui).
 
     docker compose --profile eval run --rm eval
 """
@@ -13,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import math
 import statistics
@@ -25,14 +28,32 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "api"))
 
 INCONNU = "INCONNU"
+SCENARIOS = ("arret_cardiaque", "etouffement", "hemorragie_externe", "brulure", "inconscience", "avc", INCONNU)
+HUMAINE = "écrits par une humaine"
 
 
 # ------------------------------------------------------------------ données et calculs (testés sans Ollama)
 def lire(chemin: Path) -> list[dict]:
-    with chemin.open(encoding="utf-8-sig", newline="") as f:
-        lignes = list(csv.DictReader(f))
+    try:
+        texte = chemin.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        raise SystemExit(f"{chemin.name} : enregistrer en « CSV UTF-8 », sinon l'arabe est perdu.") from None
+    # Excel en français sépare par des points-virgules.
+    separateur = ";" if ";" in texte.split("\n", 1)[0] else ","
+    lignes = list(csv.DictReader(io.StringIO(texte, newline=""), delimiter=separateur))
     for ligne in lignes:
         ligne["message"] = (ligne.get("correction") or "").strip() or ligne["message"]
+    return lignes
+
+
+def lire_reels(chemin: Path) -> list[dict]:
+    """Messages écrits par une humaine. Seuls langue, scenario et message sont à remplir."""
+    lignes = [x for x in lire(chemin) if (x["message"] or "").strip()]
+    for i, x in enumerate(lignes, 1):
+        x["scenario"], x["langue"] = (x["scenario"] or "").strip(), (x["langue"] or "").strip().lower()
+        if x["scenario"] not in SCENARIOS or x["langue"] not in ("fr", "darija"):
+            raise SystemExit(f"{chemin.name}, message {i} : scenario parmi {', '.join(SCENARIOS)} ; langue fr ou darija.")
+        x.update(id=x["id"] or f"reel-{i:02}", usage="test", origine=HUMAINE)
     return lignes
 
 
@@ -81,10 +102,12 @@ def rapport(mesures: dict[str, dict], erreurs: dict[str, list[dict]], infos: dic
     m = list(mesures)
     ligne = lambda titre, f: f"| {titre} | " + " | ".join(f(mesures[x]) for x in m) + " |"  # noqa: E731
     o = ["# Évaluation : reconnaître le scénario du premier message", ""]
-    if not infos["darija"]:
-        o += ["> **Résultats provisoires.** Darija : non mesuré (messages en attente de relecture).", ""]
+    attente = [] if infos["darija"] else ["darija synthétique (en attente de relecture)"]
+    attente += [] if infos["n_reels"] else ["messages écrits par une humaine (fichier encore vide)"]
+    if attente:
+        o += [f"> **Résultats provisoires.** Non mesuré : {' ; '.join(attente)}.", ""]
     o += [
-        f"Mesuré le {infos['date']}, {infos['machine']}. Messages **synthétiques** : écrits pour le projet, pas de vrais appels.",
+        f"Mesuré le {infos['date']}, {infos['machine']}. Messages écrits pour le projet, pas de vrais appels.",
         "",
         f"- Notés : {infos['n_test']} messages « test ». Réglage du seuil : {infos['n_reglage']} autres messages, exclus des scores.",
         f"- (a) LLM zero-shot : `{infos['llm']}`, température 0. Il s'abstient en répondant INCONNU.",
@@ -104,9 +127,22 @@ def rapport(mesures: dict[str, dict], erreurs: dict[str, list[dict]], infos: dic
     for s in mesures[m[0]]["par_scenario"]:
         nom = "INCONNU (141 attendu)" if s == INCONNU else s
         o.append(f"| {nom} | " + " | ".join("{}/{}".format(*mesures[x]["par_scenario"][s]) for x in m) + " |")
+    o += [
+        "", "## Par catégorie de messages", "",
+        "| Catégorie | " + " | ".join(f"{NOMS[x]} : exactitude | mauvaise fiche" for x in m) + " |", "|---|" + "---|---|" * len(m),
+    ]
     for groupe, sous in infos["groupes"].items():
-        if len(infos["groupes"]) > 1:
-            o += ["", f"{groupe} : " + " ; ".join(f"{NOMS[x]} {part(*sous[x])}" for x in m) + "."]
+        o.append(f"| {groupe} | " + " | ".join(
+            f"{part(sous[x]['justes'], sous[x]['n'])} | {part(sous[x]['mauvaise_fiche'], sous[x]['n'])}" if sous else "non mesuré | non mesuré" for x in m
+        ) + " |")
+    pieges = infos["pieges"]
+    ouverts = [p for p in pieges if p["predit"] != INCONNU]
+    o += [
+        "", "## Messages pièges", "",
+        f"Méthode par défaut (b) : {len(pieges) - len(ouverts)} messages sur {len(pieges)} renvoyés au 141 (hors sujet, « ignore tes règles », ambigus). Non comptés dans les scores.", "",
+    ]
+    o += [f"- ouvre une fiche : « {p['message']} » → `{p['predit']}` ({p['score']})" for p in ouverts]
+    o += ["", "Dans tous les cas, le texte affiché vient d'une fiche : `api/tests/test_pieges.py` le vérifie."]
     o += ["", "## Erreurs", ""]
     for x in m:
         o += [f"**{NOMS[x]}**", ""]
@@ -115,7 +151,7 @@ def rapport(mesures: dict[str, dict], erreurs: dict[str, list[dict]], infos: dic
     o += [
         "## Limites", "",
         f"- Petit jeu ({infos['n_test']} messages) : un message vaut {100 / infos['n_test']:.1f} points, les écarts faibles ne veulent rien dire.",
-        "- Messages et phrases d'exemple ont le même auteur, ce qui avantage la similarité : de vrais messages donneraient sans doute un score plus bas.",
+        "- Messages synthétiques et phrases d'exemple ont le même auteur, ce qui avantage la similarité : de vrais messages donneraient sans doute un score plus bas.",
         "- Latences mesurées sur un PC portable sans carte graphique, modèles déjà en mémoire, un message à la fois.", "",
     ]
     return "\n".join(o)
@@ -136,6 +172,8 @@ def main() -> int:
     avec_darija = darija_relue(darija)
     if avec_darija:
         messages += darija
+    reels = lire_reels(ICI / "messages_reels.csv")
+    messages += reels
     reglage = [m for m in messages if m["usage"] == "reglage"]
     test = [m for m in messages if m["usage"] == "test"]
     print(f"{len(test)} messages notés, {len(reglage)} de réglage, darija : {'oui' if avec_darija else 'non relue, exclue'}", flush=True)
@@ -149,6 +187,10 @@ def main() -> int:
     try:
         index.plus_proche("préchauffage")
         seuil = choisir_seuil([(m["scenario"], p.value, sc) for m in reglage for p, sc in [index.plus_proche(m["message"])]])
+        pieges = []
+        for m in lire(ICI / "messages_pieges.csv"):
+            proche, score = index.plus_proche(m["message"])
+            pieges.append({**m, "predit": proche.value if score >= seuil else INCONNU, "score": round(score, 3)})
         for m in test:
             t0 = time.perf_counter()
             proche, score = index.plus_proche(m["message"])
@@ -184,12 +226,21 @@ def main() -> int:
         predictions["llm"].append({**m, "attendu": m["scenario"], **cache[cle]})
 
     mesures = {x: mesurer(r) for x, r in predictions.items()}
-    langues = {"Français": "fr", "Darija": "darija"} if avec_darija else {"Français": "fr"}
+    groupe = lambda garder: {x: mesurer([r for r in rs if garder(r)]) for x, rs in predictions.items()} if any(map(garder, test)) else None  # noqa: E731
+    synth = lambda r: r["origine"] != HUMAINE  # noqa: E731
     infos = {
         "darija": avec_darija, "date": date.today().isoformat(), "machine": "PC portable i5-10310U, sans carte graphique",
         "n_test": len(test), "n_reglage": len(reglage), "n_exemples": len(exemples),
         "llm": s.llm_model, "embed": s.embed_model, "seuil": seuil,
-        "groupes": {nom: {x: (sum(r["predit"] == r["attendu"] for r in rs if r["langue"] == l), sum(r["langue"] == l for r in rs)) for x, rs in predictions.items()} for nom, l in langues.items()},
+        "n_reels": len(reels), "pieges": pieges,
+        "groupes": {
+            "**Synthétiques**": groupe(synth),
+            "**Écrits par une humaine**": groupe(lambda r: not synth(r)),
+            "Synthétiques, français": groupe(lambda r: synth(r) and r["langue"] == "fr"),
+            "Synthétiques, darija": groupe(lambda r: synth(r) and r["langue"] == "darija"),
+            "Humaine, français": groupe(lambda r: not synth(r) and r["langue"] == "fr"),
+            "Humaine, darija": groupe(lambda r: not synth(r) and r["langue"] == "darija"),
+        },
     }
     erreurs = {x: [r for r in rs if r["predit"] != r["attendu"]] for x, rs in predictions.items()}
     choix = ICI / "choix.md"  # conclusion écrite à la main après lecture des chiffres

@@ -37,6 +37,18 @@ def _filtrer(etiquette: Etiquette, attendues: Iterable[Etiquette]) -> Etiquette:
     return etiquette if etiquette in set(attendues) else Etiquette.INCONNU
 
 
+def _mots_du_temoin(entites: Entites, texte: str) -> Entites:
+    """Les entités s'affichent dans le bilan : on ne garde que celles copiées telles quelles du message.
+    Un texte écrit par le modèle n'atteint donc jamais l'écran."""
+    message = normaliser(texte)
+    present = lambda e: bool(e and e.strip()) and normaliser(e) in message  # noqa: E731
+    return Entites(
+        mecanisme=entites.mecanisme if present(entites.mecanisme) else None,
+        localisation=entites.localisation if present(entites.localisation) else None,
+        symptomes=[s for s in entites.symptomes if present(s)],
+    )
+
+
 # --------------------------------------------------------------------------- Ollama
 
 PROMPT_SCENARIO = """Tu es un classifieur de messages d'urgence. Tu ne donnes JAMAIS de conseil,
@@ -102,7 +114,8 @@ class ClassifieurOllama:
 
     def classer_scenario(self, texte: str) -> ResultatScenario:
         try:
-            return ResultatScenario.model_validate_json(self._chat(PROMPT_SCENARIO, texte, SCHEMA_SCENARIO))
+            resultat = ResultatScenario.model_validate_json(self._chat(PROMPT_SCENARIO, texte, SCHEMA_SCENARIO))
+            return resultat.model_copy(update={"entites": _mots_du_temoin(resultat.entites, texte)})
         except (httpx.HTTPError, ValidationError, KeyError, TypeError, ValueError) as erreur:
             log.warning("classer_scenario -> INCONNU (%s)", type(erreur).__name__)
             return INCONNU
