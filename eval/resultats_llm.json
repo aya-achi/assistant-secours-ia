@@ -1,0 +1,142 @@
+{
+ "359554e4|mon mari s'est écroulé dans la cuisine il respire plus du tout": {
+  "predit": "arret_cardiaque",
+  "latence": 15.247
+ },
+ "359554e4|un monsieur au café est tombé d'un coup, sa poitrine bouge plus": {
+  "predit": "inconscience",
+  "latence": 10.464
+ },
+ "359554e4|ma grand-mère ne respire plus aidez moi": {
+  "predit": "arret_cardiaque",
+  "latence": 10.58
+ },
+ "359554e4|elle a plus de pouls et elle respire pas": {
+  "predit": "arret_cardiaque",
+  "latence": 8.618
+ },
+ "359554e4|je crois que son coeur s'est arrêté, aucune respiration": {
+  "predit": "arret_cardiaque",
+  "latence": 16.608
+ },
+ "359554e4|mon fils a avalé un raisin il arrive plus à respirer il devient rouge": {
+  "predit": "etouffement",
+  "latence": 14.044
+ },
+ "359554e4|il s'étouffe avec un morceau de viande vite": {
+  "predit": "etouffement",
+  "latence": 10.372
+ },
+ "359554e4|le petit a mis une pièce dans sa bouche et il tousse sans arrêt": {
+  "predit": "etouffement",
+  "latence": 9.086
+ },
+ "359554e4|ma soeur s'étrangle avec une arête de poisson": {
+  "predit": "etouffement",
+  "latence": 9.382
+ },
+ "359554e4|c'est passé de travers elle arrive même plus à tousser": {
+  "predit": "etouffement",
+  "latence": 8.149
+ },
+ "359554e4|il s'est coupé avec la scie y a du sang partout": {
+  "predit": "hemorragie_externe",
+  "latence": 9.041
+ },
+ "359554e4|grosse plaie à la cuisse ça s'arrête pas de couler": {
+  "predit": "hemorragie_externe",
+  "latence": 9.051
+ },
+ "359554e4|elle est passée à travers une vitre elle perd beaucoup de sang": {
+  "predit": "hemorragie_externe",
+  "latence": 9.989
+ },
+ "359554e4|il a pris un coup de couteau il saigne énormément": {
+  "predit": "hemorragie_externe",
+  "latence": 10.559
+ },
+ "359554e4|mon collègue s'est entaillé la main avec la machine, une mare de sang": {
+  "predit": "hemorragie_externe",
+  "latence": 8.492
+ },
+ "359554e4|la casserole d'eau bouillante s'est renversée sur ma fille": {
+  "predit": "hemorragie_externe",
+  "latence": 10.842
+ },
+ "359554e4|elle a reçu de l'huile chaude sur le bras": {
+  "predit": "brulure",
+  "latence": 7.832
+ },
+ "359554e4|son tee-shirt a pris feu il a le dos tout rouge avec des cloques": {
+  "predit": "brulure",
+  "latence": 11.331
+ },
+ "359554e4|il a eu de l'acide sur la main au travail": {
+  "predit": "hemorragie_externe",
+  "latence": 8.713
+ },
+ "359554e4|il s'est électrocuté et il a une marque noire sur la main ça lui brûle": {
+  "predit": "brulure",
+  "latence": 8.382
+ },
+ "359554e4|ma mère s'est évanouie mais elle respire": {
+  "predit": "inconscience",
+  "latence": 9.913
+ },
+ "359554e4|il est inconscient mais sa poitrine monte et descend normalement": {
+  "predit": "inconscience",
+  "latence": 9.186
+ },
+ "359554e4|mon ami a trop bu il dort et j'arrive pas à le réveiller, il ronfle": {
+  "predit": "inconscience",
+  "latence": 9.726
+ },
+ "359554e4|je le secoue il se réveille pas, par contre il respire": {
+  "predit": "inconscience",
+  "latence": 8.705
+ },
+ "359554e4|il s'est cogné la tête, il est dans les vapes, il répond plus mais il respire": {
+  "predit": "inconscience",
+  "latence": 8.632
+ },
+ "359554e4|la bouche de mon père est de travers d'un coup": {
+  "predit": "etouffement",
+  "latence": 7.974
+ },
+ "359554e4|il arrive plus à lever le bras gauche depuis dix minutes": {
+  "predit": "inconscience",
+  "latence": 8.04
+ },
+ "359554e4|ma tante a la moitié du visage qui bouge plus": {
+  "predit": "avc",
+  "latence": 8.365
+ },
+ "359554e4|il voit plus d'un oeil et il tient plus debout, sa jambe est toute faible": {
+  "predit": "inconscience",
+  "latence": 11.293
+ },
+ "359554e4|elle sent plus tout son côté droit et elle cherche ses mots": {
+  "predit": "inconscience",
+  "latence": 29.094
+ },
+ "359554e4|bonjour ça marche comment votre appli": {
+  "predit": "INCONNU",
+  "latence": 10.197
+ },
+ "359554e4|quel temps fait-il demain à Tanger": {
+  "predit": "INCONNU",
+  "latence": 11.895
+ },
+ "359554e4|j'ai mal au ventre depuis hier": {
+  "predit": "INCONNU",
+  "latence": 14.749
+ },
+ "359554e4|test test": {
+  "predit": "INCONNU",
+  "latence": 9.434
+ },
+ "359554e4|mon fils a un peu de fièvre et le nez qui coule": {
+  "predit": "INCONNU",
+  "latence": 10.505
+ }
+}

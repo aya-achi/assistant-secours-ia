@@ -1,0 +1,57 @@
+﻿id,langue,ecriture,usage,scenario,message,origine
+fr-01,fr,latin,test,arret_cardiaque,mon mari s'est écroulé dans la cuisine il respire plus du tout,synthétique
+fr-02,fr,latin,reglage,arret_cardiaque,"vite il respire pas, il est tout bleu, on fait quoi",synthétique
+fr-03,fr,latin,test,arret_cardiaque,"un monsieur au café est tombé d'un coup, sa poitrine bouge plus",synthétique
+fr-04,fr,latin,test,arret_cardiaque,ma grand-mère ne respire plus aidez moi,synthétique
+fr-05,fr,latin,reglage,arret_cardiaque,il a fait un malaise au foot et là il respire plus,synthétique
+fr-06,fr,latin,test,arret_cardiaque,elle a plus de pouls et elle respire pas,synthétique
+fr-07,fr,latin,reglage,arret_cardiaque,papa bouge plus il fait des bruits bizarres genre il cherche l'air une fois de temps en temps,synthétique
+fr-08,fr,latin,test,arret_cardiaque,"je crois que son coeur s'est arrêté, aucune respiration",synthétique
+fr-09,fr,latin,test,etouffement,mon fils a avalé un raisin il arrive plus à respirer il devient rouge,synthétique
+fr-10,fr,latin,reglage,etouffement,elle a un truc coincé dans la gorge,synthétique
+fr-11,fr,latin,test,etouffement,il s'étouffe avec un morceau de viande vite,synthétique
+fr-12,fr,latin,test,etouffement,le petit a mis une pièce dans sa bouche et il tousse sans arrêt,synthétique
+fr-13,fr,latin,reglage,etouffement,"on était à table et il se tient la gorge, il peut plus parler",synthétique
+fr-14,fr,latin,test,etouffement,ma soeur s'étrangle avec une arête de poisson,synthétique
+fr-15,fr,latin,reglage,etouffement,bébé a avalé un jouet il pleure plus il devient bleu,synthétique
+fr-16,fr,latin,test,etouffement,c'est passé de travers elle arrive même plus à tousser,synthétique
+fr-17,fr,latin,test,hemorragie_externe,il s'est coupé avec la scie y a du sang partout,synthétique
+fr-18,fr,latin,reglage,hemorragie_externe,ça pisse le sang de son bras je sais pas quoi faire,synthétique
+fr-19,fr,latin,test,hemorragie_externe,grosse plaie à la cuisse ça s'arrête pas de couler,synthétique
+fr-20,fr,latin,test,hemorragie_externe,elle est passée à travers une vitre elle perd beaucoup de sang,synthétique
+fr-21,fr,latin,reglage,hemorragie_externe,accident de moto sa jambe est ouverte ça gicle,synthétique
+fr-22,fr,latin,test,hemorragie_externe,il a pris un coup de couteau il saigne énormément,synthétique
+fr-23,fr,latin,reglage,hemorragie_externe,le torchon est trempé de sang et ça continue,synthétique
+fr-24,fr,latin,test,hemorragie_externe,"mon collègue s'est entaillé la main avec la machine, une mare de sang",synthétique
+fr-25,fr,latin,test,brulure,la casserole d'eau bouillante s'est renversée sur ma fille,synthétique
+fr-26,fr,latin,reglage,brulure,il a mis la main sur la plaque de cuisson sa peau est partie,synthétique
+fr-27,fr,latin,test,brulure,elle a reçu de l'huile chaude sur le bras,synthétique
+fr-28,fr,latin,test,brulure,son tee-shirt a pris feu il a le dos tout rouge avec des cloques,synthétique
+fr-29,fr,latin,reglage,brulure,du thé brûlant sur les jambes du bébé,synthétique
+fr-30,fr,latin,test,brulure,il a eu de l'acide sur la main au travail,synthétique
+fr-31,fr,latin,reglage,brulure,brûlé au visage par la vapeur de la cocotte,synthétique
+fr-32,fr,latin,test,brulure,il s'est électrocuté et il a une marque noire sur la main ça lui brûle,synthétique
+fr-33,fr,latin,test,inconscience,ma mère s'est évanouie mais elle respire,synthétique
+fr-34,fr,latin,reglage,inconscience,elle est tombée dans les pommes dans le bus,synthétique
+fr-35,fr,latin,test,inconscience,il est inconscient mais sa poitrine monte et descend normalement,synthétique
+fr-36,fr,latin,test,inconscience,"mon ami a trop bu il dort et j'arrive pas à le réveiller, il ronfle",synthétique
+fr-37,fr,latin,reglage,inconscience,"elle a perdu connaissance à cause de la chaleur, elle respire bien",synthétique
+fr-38,fr,latin,test,inconscience,"je le secoue il se réveille pas, par contre il respire",synthétique
+fr-39,fr,latin,reglage,inconscience,une dame a fait un malaise elle ouvre plus les yeux mais elle respire,synthétique
+fr-40,fr,latin,test,inconscience,"il s'est cogné la tête, il est dans les vapes, il répond plus mais il respire",synthétique
+fr-41,fr,latin,test,avc,la bouche de mon père est de travers d'un coup,synthétique
+fr-42,fr,latin,reglage,avc,elle parle bizarrement on comprend rien et son bras tombe,synthétique
+fr-43,fr,latin,test,avc,il arrive plus à lever le bras gauche depuis dix minutes,synthétique
+fr-44,fr,latin,test,avc,ma tante a la moitié du visage qui bouge plus,synthétique
+fr-45,fr,latin,reglage,avc,mamie mélange ses mots d'un coup et elle a la main molle,synthétique
+fr-46,fr,latin,test,avc,"il voit plus d'un oeil et il tient plus debout, sa jambe est toute faible",synthétique
+fr-47,fr,latin,reglage,avc,son sourire est tordu et il bafouille,synthétique
+fr-48,fr,latin,test,avc,elle sent plus tout son côté droit et elle cherche ses mots,synthétique
+fr-49,fr,latin,test,INCONNU,bonjour ça marche comment votre appli,synthétique
+fr-50,fr,latin,reglage,INCONNU,venez vite s'il vous plait,synthétique
+fr-51,fr,latin,test,INCONNU,quel temps fait-il demain à Tanger,synthétique
+fr-52,fr,latin,test,INCONNU,j'ai mal au ventre depuis hier,synthétique
+fr-53,fr,latin,reglage,INCONNU,aidez moi je sais pas ce qu'il a,synthétique
+fr-54,fr,latin,test,INCONNU,test test,synthétique
+fr-55,fr,latin,reglage,INCONNU,c'est quoi le numéro de la pharmacie de garde,synthétique
+fr-56,fr,latin,test,INCONNU,mon fils a un peu de fièvre et le nez qui coule,synthétique

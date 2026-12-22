@@ -20,6 +20,9 @@ Hors périmètre (pistes futures) : voix, amazigh, traductions, hors ligne, supe
   `[À COPIER depuis la source officielle, page X]`.
 - Seule l'équipe remplit les textes, depuis les PDF officiels (Croix-Rouge, Croissant-Rouge, ERC),
   et passe une fiche à `VALIDE`.
+- Scénario du premier message : similarité avec `data/protocoles/exemples/` (bge-m3 + Qdrant), sous le seuil : 141.
+  Méthode choisie par la mesure (`eval/report.md`) ; `METHODE_SCENARIO=llm` revient au zero-shot.
+- Ne jamais ajouter d'exemple ni régler le seuil d'après les messages « test » de `eval/`.
 - Sortie du LLM invalide ou hors énumération : traitée comme `INCONNU`, sans exception visible.
 - `INCONNU`, à n'importe quelle étape : repli « Appelez le 141 ».
 - Point absent des sources : la branche mène à `repli`, jamais à un texte inventé.

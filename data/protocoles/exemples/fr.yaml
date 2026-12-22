@@ -1,0 +1,41 @@
+# Phrases d'exemple pour classer un message par similarité (bge-m3 + Qdrant).
+# Elles servent à RECONNAÎTRE un scénario ; elles ne sont jamais affichées au témoin.
+# Synthétiques, et sans doublon avec les messages de eval/ (vérifié par un test).
+langue: fr
+exemples:
+  arret_cardiaque:
+    - "il ne respire plus"
+    - "elle ne respire pas et ne bouge plus"
+    - "son coeur ne bat plus"
+    - "il s'est effondré et il n'y a aucune respiration"
+    - "il fait des râles, sa respiration n'est pas normale"
+  etouffement:
+    - "il s'étouffe en mangeant"
+    - "quelque chose est coincé dans sa gorge"
+    - "il a avalé de travers et ne peut plus parler"
+    - "un enfant a avalé un petit objet et n'arrive plus à respirer"
+    - "elle se tient la gorge et ne peut pas tousser"
+  hemorragie_externe:
+    - "il saigne beaucoup"
+    - "elle perd beaucoup de sang"
+    - "le sang n'arrête pas de couler de la plaie"
+    - "il s'est coupé profondément"
+    - "sa jambe est blessée et le sang gicle"
+  brulure:
+    - "il s'est brûlé"
+    - "de l'eau bouillante est tombée sur sa peau"
+    - "elle s'est brûlée avec de l'huile chaude"
+    - "ses vêtements ont pris feu"
+    - "un produit chimique lui a brûlé la peau"
+  inconscience:
+    - "elle s'est évanouie"
+    - "il a perdu connaissance mais il respire"
+    - "il est inconscient et il respire normalement"
+    - "je n'arrive pas à la réveiller mais elle respire"
+    - "il est tombé dans les pommes"
+  avc:
+    - "son visage est paralysé d'un côté"
+    - "sa bouche est de travers et il parle mal"
+    - "elle ne peut plus lever un bras"
+    - "il a du mal à parler tout à coup"
+    - "elle a perdu la force d'un côté du corps"

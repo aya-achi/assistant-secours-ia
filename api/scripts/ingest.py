@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import Settings  # noqa: E402
 from app.fiches import Catalogue  # noqa: E402
+from app.similarite import IndexExemples, charger_exemples  # noqa: E402
 from app.store import EmbeddeurOllama, EmbeddeurSimule, StoreFiches, creer_client  # noqa: E402
 
 
@@ -28,9 +29,10 @@ def main() -> int:
     )
     store = StoreFiches(creer_client(settings.qdrant_url), embeddeur)
     n = store.ingerer(catalogue)
+    n_exemples = IndexExemples(store.client, embeddeur).ingerer(charger_exemples(settings.fiches_dir))
 
     print(f"Qdrant : {settings.qdrant_url}   embeddings : {settings.llm_mode}")
-    print(f"{n} points ingérés (un par étape et par langue remplie)\n")
+    print(f"{n} points ingérés (un par étape et par langue remplie), {n_exemples} phrases d'exemple\n")
     for fiche in catalogue.fiches.values():
         langues = sorted({lang.value for e in fiche.steps for lang, t in e.texte.items() if t.strip()})
         print(f"  {fiche.id.value:<18} v{fiche.version}  {fiche.status:<10} {len(fiche.steps)} étapes  langues : {', '.join(langues)}")

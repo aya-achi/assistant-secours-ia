@@ -14,7 +14,7 @@
 # ============================================================================
 
 id: inconscience
-version: "0.1.0"
+version: "0.1.1"
 status: NON_VALIDE
 source:
   organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
@@ -41,8 +41,11 @@ steps:
     bilan: conscience
 
   - id: appel
-    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
-    texte_source: "Access EMS."
+    source:
+      organisme: "European Resuscitation Council (ERC) et IFRC"
+      document: "ERC Guidelines 2025 Adult BLS, p. 3, et IFRC Guidelines 2025, Unresponsive and breathing normally"
+      page: "153-154"
+    texte_source: "ERC p. 3: Initiate the call first then assess breathing while waiting for the call to be answered. IFRC p. 153: Access EMS. IFRC p. 154: the European Resuscitation Council (ERC) emphasizes early activation of emergency services before assessing breathing."
     texte:
       fr: "Appelez les secours (141)."
       ar: ""

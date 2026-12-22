@@ -29,6 +29,7 @@ from .graph import construire_graphe
 from .guardrails import MasqueurPII, nettoyer_entree
 from .llm import Classifieur, creer_classifieur
 from .schemas import Bilan, Consigne, DemandeMessage, DemandeSession, Langue, Position, ReponseMessage, ReponseSession
+from .similarite import ClassifieurSimilarite, IndexExemples, charger_exemples
 from .store import Embeddeur, EmbeddeurOllama, EmbeddeurSimule, StoreFiches, creer_client
 
 log = logging.getLogger("secours")
@@ -76,7 +77,16 @@ def creer_app(
     except Exception as erreur:  # Qdrant ou Ollama pas prêt : l'API démarre quand même (repli 141)
         log.error("ingestion au démarrage impossible (%s) : lancer scripts/ingest.py", erreur)
 
-    llm = llm or creer_classifieur(settings.llm_mode, settings.ollama_url, settings.llm_model, settings.llm_timeout)
+    if llm is None:
+        llm = creer_classifieur(settings.llm_mode, settings.ollama_url, settings.llm_model, settings.llm_timeout)
+        if settings.llm_mode == "ollama" and settings.methode_scenario == "similarite":
+            index = IndexExemples(store.client, store.embeddeur)
+            try:
+                if index.est_vide():
+                    index.ingerer(charger_exemples(settings.fiches_dir))
+            except Exception as erreur:
+                log.error("ingestion des exemples impossible (%s) : lancer scripts/ingest.py", erreur)
+            llm = ClassifieurSimilarite(index, settings.seuil_similarite, reponses=llm)
     masqueur = masqueur or MasqueurPII()
     graphe = construire_graphe(catalogue, store, llm)
     jetons = GestionnaireJetons(settings.jwt_secret.get_secret_value(), settings.jwt_duree_minutes)

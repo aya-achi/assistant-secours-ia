@@ -1,0 +1,37 @@
+# Phrases d'exemple pour classer un message par similarité (bge-m3 + Qdrant).
+# Elles servent à RECONNAÎTRE un scénario ; elles ne sont jamais affichées au témoin.
+# Synthétiques, et sans doublon avec les messages de eval/ (vérifié par un test).
+# À RELIRE par un locuteur natif : ce fichier est ignoré tant que relu vaut false.
+relu: false
+langue: darija
+exemples:
+  arret_cardiaque:
+    - "ma kaytneffesch"
+    - "ma b9ach kaytneffes w ma kayt7errekch"
+    - "ما كيتنفسش"
+    - "القلب ديالو وقف"
+  etouffement:
+    - "kaykhtane9"
+    - "chi haja hasla lih f l7el9"
+    - "كيتخنق"
+    - "حصلات ليه الماكلة فالحلق"
+  hemorragie_externe:
+    - "kaynzef bzaf"
+    - "dem ma bghach yhbes"
+    - "كينزف بزاف"
+    - "الدم ما بغاش يحبس"
+  brulure:
+    - "t7re9"
+    - "t7er9at b zit skhouna"
+    - "تحرق"
+    - "تحرقات بالزيت السخونة"
+  inconscience:
+    - "sekhef"
+    - "ghab 3la lwe3y walakin kaytneffes"
+    - "سخف"
+    - "ما كيفيقش ولكن كيتنفس"
+  avc:
+    - "wejho t3ewej"
+    - "ma 9adch yhez yeddo w kayhder b so3ouba"
+    - "وجهو تعوج"
+    - "ما قادرش يهز يدو والهضرة صعيبة عليه"

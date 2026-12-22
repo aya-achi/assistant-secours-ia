@@ -27,6 +27,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant, voir .env.example}
       LLM_MODE: ${LLM_MODE:-ollama}
       DERRIERE_PROXY: "true"
+      METHODE_SCENARIO: ${METHODE_SCENARIO:-similarite}
       FICHES_DIR: /data/protocoles
       LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
       EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
@@ -42,6 +43,23 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+
+  # Évaluation (lot 2) : docker compose --profile eval run --rm eval
+  eval:
+    profiles: [eval]
+    build: ./api
+    command: ["python", "/eval/run_eval.py"]
+    environment:
+      PYTHONPATH: /srv/api
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+      FICHES_DIR: /data/protocoles
+      OLLAMA_URL: http://ollama:11434
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data/protocoles:/data/protocoles:ro
+      - ./eval:/eval
+    networks: [prive]
 
   ollama:
     image: ollama/ollama:0.40.22

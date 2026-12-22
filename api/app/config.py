@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     llm_mode: Literal["simule", "ollama"] = "simule"
     llm_model: str = "qwen2.5:7b"
     embed_model: str = "bge-m3"
+    # Premier message (mode ollama) : similarite = phrase d'exemple la plus proche, llm = zero-shot.
+    # Méthode et seuil choisis par la mesure : voir eval/report.md.
+    methode_scenario: Literal["similarite", "llm"] = "similarite"
+    seuil_similarite: float = Field(default=0.64, ge=0, le=1)
     ollama_url: str = "http://localhost:11434"
     llm_timeout: float = Field(default=30.0, gt=0)
 
