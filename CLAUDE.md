@@ -10,7 +10,7 @@ Hors périmètre (pistes futures) : voix, amazigh, traductions, hors ligne, supe
 ## Règle absolue
 
 **Le LLM ne génère JAMAIS de consigne médicale.** Il sert uniquement à :
-1. classifier le scénario (zero-shot) et extraire les entités (NER : mécanisme, localisation, symptômes) ;
+1. en option (`METHODE_SCENARIO=llm`), classifier le scénario et extraire les entités (NER : mécanisme, localisation, symptômes) ;
 2. classifier la réponse du témoin : `OUI`, `NON`, `RESPIRE`, `NE_RESPIRE_PAS`, `SAIGNE`, `INCONNU`.
 
 - Le texte des consignes vient mot pour mot des fiches stockées dans Qdrant.
@@ -93,7 +93,9 @@ assistant-secours-ia/
               app/ (config, schemas, llm, fiches, store, graph, guardrails, bilan),
               scripts/ingest.py, tests/
   frontend/   index.html, style.css, app.js, manifest.webmanifest, sw.js
-  data/protocoles/   PDF officiels + fiches/*.yaml
+  data/protocoles/   PDF officiels (hors Git) + fiches/*.yaml + exemples/*.yaml
+  eval/       messages*.csv, run_eval.py, report.md
+  docs/       capture, interview-notes.md
 ```
 
 ## Choix du LLM
@@ -108,6 +110,7 @@ Objectif du rapport : moins de 3 s entre la réponse du témoin et la consigne s
 ## Méthode de travail
 
 - Un lot à la fois : tests verts, commit, push sur `main`, résumé chiffré.
+- Après une nouvelle évaluation : mettre à jour les chiffres de `README.md` et `docs/interview-notes.md`.
 - Un résultat non mesuré s'écrit « non mesuré ».
 - Les tests pytest tournent sans Ollama ni Docker (LLM simulé, Qdrant en mémoire).
 - Ne jamais committer `.env`.
