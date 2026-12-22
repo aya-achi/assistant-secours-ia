@@ -35,6 +35,7 @@ const TEXTES = {
     non_valide: "Fiche non validée : texte provisoire",
     etape: "Consigne",
     question: "Question",
+    avertissement: "Prototype étudiant : ce n'est pas un dispositif médical. En cas d'urgence, appelez le 141.",
     fin: "Dernière étape",
     repli: "Appel urgent",
     source: "Source",
@@ -50,7 +51,7 @@ const TEXTES = {
   },
 };
 
-const etat = { jeton: null, langue: localStorage.getItem("langue") || "fr", gps: null, gpsEnvoye: 0, gpsMessage: "gps_attente" };
+const etat = { jeton: null, langue: "fr" /* autres langues : à venir */, gps: null, gpsEnvoye: 0, gpsMessage: "gps_attente" };
 const $ = (id) => document.getElementById(id);
 const t = (cle) => (TEXTES[etat.langue] && TEXTES[etat.langue][cle]) || TEXTES.fr[cle] || cle;
 

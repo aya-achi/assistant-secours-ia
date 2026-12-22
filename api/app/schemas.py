@@ -144,6 +144,9 @@ class Fiche(BaseModel):
         for etape in self.steps:
             cibles = list((etape.reponses or {}).values()) + ([etape.next] if etape.next else [])
             for cible in cibles:
+                # « repli » mène au 141 ; « fiche/etape » est vérifié par le Catalogue.
+                if cible == ETAPE_REPLI or "/" in cible:
+                    continue
                 if cible not in index:
                     raise ValueError(f"étape {etape.id} : la cible « {cible} » n'existe pas")
         if not any(e.fin for e in self.steps):

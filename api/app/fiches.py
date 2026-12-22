@@ -16,6 +16,11 @@ class Catalogue:
     def __init__(self, fiches: dict[Scenario, Fiche], messages: MessagesSysteme) -> None:
         self.fiches = fiches
         self.messages = messages
+        for fiche in fiches.values():
+            for etape in fiche.steps:
+                for cible in [*(etape.reponses or {}).values(), etape.next]:
+                    if cible and "/" in cible and self.resoudre(fiche.id.value, cible) is None:
+                        raise ValueError(f"{fiche.id.value}/{etape.id} : la cible « {cible} » n'existe pas")
 
     @classmethod
     def charger(cls, dossier: Path) -> Catalogue:
@@ -41,6 +46,13 @@ class Catalogue:
             return self.fiches.get(Scenario(scenario)) if scenario else None
         except ValueError:
             return None
+
+    def resoudre(self, scenario: str, cible: str) -> tuple[str, str] | None:
+        """« etape » reste dans la fiche courante, « fiche/etape » passe à une autre fiche."""
+        nom, _, step_id = cible.rpartition("/")
+        nom = nom or scenario
+        fiche = self.fiche(nom)
+        return (nom, step_id) if fiche and fiche.etape(step_id) else None
 
     def texte_etape(self, scenario: str | Scenario, step_id: str, lang: str | Langue) -> str | None:
         """Texte exact d'une étape dans une langue, sans repli vers une autre langue."""

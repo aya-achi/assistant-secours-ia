@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from app.api import creer_app
 from app.bilan import generer_bilan
 from app.fiches import Catalogue
-from app.schemas import Fiche, Position
+from app.schemas import Fiche, Position, Etiquette
 from app.store import EmbeddeurSimule, StoreFiches, creer_client
 
 from .conftest import PREMIER_MESSAGE, envoyer, ouvrir, reglages
@@ -173,6 +173,13 @@ def test_recherche_hybride(catalogue):
     store.ingerer(catalogue)
     resultats = store.recherche_hybride(catalogue.texte_etape("arret_cardiaque", "respiration", "fr"), lang="fr", limite=3)
     assert resultats and resultats[0]["step_id"] == "respiration"
+
+
+def test_catalogue_refuse_un_lien_vers_une_etape_absente(catalogue):
+    fiche = catalogue.fiche("inconscience")
+    fiche.etape("respiration").reponses[Etiquette.NE_RESPIRE_PAS] = "arret_cardiaque/nulle_part"
+    with pytest.raises(ValueError, match="n'existe pas"):
+        Catalogue(catalogue.fiches, catalogue.messages)
 
 
 def test_catalogue_refuse_un_dossier_vide(tmp_path):

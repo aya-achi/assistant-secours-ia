@@ -1,0 +1,131 @@
+# ============================================================================
+# INCONSCIENCE
+#
+# Source : data/protocoles/IFRC_2025_First_Aid_Guidelines.pdf, p. 152 à 154.
+# Le texte fr traduit « texte_source » sans ajout ni retrait. L'IFRC dit « EMS »
+# sans numéro : « (141) » est ajouté. À RELIRE par l'équipe (status NON_VALIDE).
+# Cible « fiche/etape » : la suite se trouve dans une autre fiche. Cible « repli » : 141.
+#
+# Ordre : l'appel est placé avant le contrôle de la respiration. L'IFRC le met après,
+# mais précise (p. 154) que l'ERC appelle d'abord et qu'il faut suivre l'autorité
+# régionale ; le RCUK 2025 (p. 4) fait de même. Les voies aériennes sont ouvertes
+# avant le contrôle (« Keeping their airway open »), comme dans la Fig. 7 de l'ERC.
+# L'IFRC ne détaille pas le placement des bras et des jambes : la fiche non plus.
+# ============================================================================
+
+id: inconscience
+version: "0.1.0"
+status: NON_VALIDE
+source:
+  organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
+  document: "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Unresponsive and breathing normally"
+  url: "[À VÉRIFIER : adresse du PDF IFRC]"
+  page: "152-154"
+
+steps:
+  - id: conscience
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Check for a response by gently shaking the person’s shoulders or, if they are a baby, tapping their foot. Speak loudly and clearly, and ask a question such as, “Are you alright?”"
+    texte:
+      fr: "Vérifiez si la personne réagit en secouant doucement ses épaules ou, si c'est un bébé, en tapotant son pied. Parlez fort et clairement, et posez une question comme : « Est-ce que ça va ? »"
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      OUI: repli
+      NON: appel
+    libelles:
+      OUI: "Elle répond"
+      NON: "Elle ne répond pas"
+    bilan: conscience
+
+  - id: appel
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Access EMS."
+    texte:
+      fr: "Appelez les secours (141)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: voies_aeriennes
+
+  - id: voies_aeriennes
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Open the airway: Start with the person on their back. Gently tilt the head back (or into a neutral position for a baby) until the mouth falls open, and then lift the chin."
+    texte:
+      fr: "Ouvrez les voies aériennes : la personne est d'abord sur le dos. Basculez doucement sa tête en arrière (ou en position neutre pour un bébé) jusqu'à ce que la bouche s'ouvre, puis soulevez le menton."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: respiration
+
+  - id: respiration
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Check for breathing: Keeping their airway open, look, listen and feel for normal breathing for up to ten seconds. Look for chest or abdominal movement; listen for breathing sounds; feel for air on your cheek."
+    texte:
+      fr: "Vérifiez la respiration : en gardant les voies aériennes ouvertes, regardez, écoutez et sentez si la respiration est normale, pendant dix secondes au maximum. Regardez si la poitrine ou le ventre bouge ; écoutez les bruits de la respiration ; sentez l'air sur votre joue."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      RESPIRE: colonne
+      NE_RESPIRE_PAS: arret_cardiaque/envoyer_dae
+    libelles:
+      RESPIRE: "Respire normalement"
+      NE_RESPIRE_PAS: "Ne respire pas normalement"
+    bilan: respiration
+
+  - id: colonne
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "If you suspect a spine injury, maintain an open airway by using the head-tilt-chin-lift or jaw thrust manoeuvres only and access EMS."
+    texte:
+      fr: "Si vous suspectez une blessure de la colonne vertébrale, gardez les voies aériennes ouvertes uniquement en basculant la tête et en soulevant le menton, ou en poussant la mâchoire vers l'avant, et appelez les secours (141)."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      OUI: evolution
+      NON: tourner_cote
+    libelles:
+      OUI: "Blessure suspectée"
+      NON: "Pas de blessure suspectée"
+
+  - id: tourner_cote
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Move them onto their side and tilt their head back (or into a neutral position if it is a baby) to maintain an open airway. This is called the recovery position. A baby can be held in this position in your arms."
+    texte:
+      fr: "Tournez la personne sur le côté et basculez sa tête en arrière (ou en position neutre si c'est un bébé) pour garder les voies aériennes ouvertes. C'est la position latérale de sécurité. Un bébé peut être tenu dans cette position dans vos bras."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: evolution
+
+  - id: evolution
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 154}
+    texte_source: "If the person is breathing abnormally (gasping, taking irregular breaths or not breathing), start CPR immediately."
+    texte:
+      fr: "Si la personne respire anormalement (elle cherche son air, respire irrégulièrement ou ne respire pas), commencez immédiatement la réanimation cardio-pulmonaire (RCP)."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      RESPIRE: surveiller
+      NE_RESPIRE_PAS: arret_cardiaque/envoyer_dae
+    libelles:
+      RESPIRE: "Respire normalement"
+      NE_RESPIRE_PAS: "Respire anormalement"
+    bilan: respiration
+
+  - id: surveiller
+    source: {document: "IFRC Guidelines 2025, Unresponsive and breathing normally", page: 153}
+    texte_source: "Monitor the person for any changes in their breathing or level of response. If possible, try to establish why the person is unresponsive."
+    texte:
+      fr: "Surveillez tout changement de sa respiration ou de ses réactions. Si possible, essayez de comprendre pourquoi la personne ne réagit pas."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true

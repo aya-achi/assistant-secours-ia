@@ -43,9 +43,11 @@ def generer_bilan(
     reponses = etat.get("bilan") or {}
     entites = etat.get("entites") or {}
     scenario = etat.get("scenario")
+    initial = etat.get("scenario_initial")
+    origine = f", au départ : {NOMS_SCENARIO[initial]}" if initial in NOMS_SCENARIO and initial != scenario else ""
 
     champs = {
-        "situation": NOMS_SCENARIO.get(scenario, "non identifiée") + (" (classement automatique)" if scenario in NOMS_SCENARIO else ""),
+        "situation": NOMS_SCENARIO.get(scenario, "non identifiée") + (f" (classement automatique{origine})" if scenario in NOMS_SCENARIO else ""),
         "conscience": VALEURS.get(reponses.get("conscience"), NON_RENSEIGNE),
         "respiration": VALEURS.get(reponses.get("respiration"), NON_RENSEIGNE),
         "saignement": VALEURS.get(reponses.get("saignement"), NON_RENSEIGNE),

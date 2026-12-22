@@ -1,0 +1,132 @@
+# ============================================================================
+# BRÛLURE
+#
+# Source : data/protocoles/IFRC_2025_First_Aid_Guidelines.pdf, p. 288 à 291.
+# Le texte fr traduit « texte_source » sans ajout ni retrait. L'IFRC dit « EMS »
+# sans numéro : « (141) » est ajouté. À RELIRE par l'équipe (status NON_VALIDE).
+# Cible « fiche/etape » : la suite se trouve dans une autre fiche. Cible « repli » : 141.
+#
+# Ordre des étapes de la p. 290. Les remarques de la même page et la brûlure
+# chimique de l'œil (p. 291) sont placées près du refroidissement. Le coup de
+# soleil n'est pas couvert.
+# ============================================================================
+
+id: brulure
+version: "0.1.0"
+status: NON_VALIDE
+source:
+  organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
+  document: "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns"
+  url: "[À VÉRIFIER : adresse du PDF IFRC]"
+  page: "288-291"
+
+steps:
+  - id: danger
+    source: {document: "IFRC Guidelines 2025, Burns", page: 288}
+    texte_source: "When possible and safe to do so, the source of danger should be dealt with to prevent further injury. For example, cover a pot of hot oil."
+    texte:
+      fr: "Quand c'est possible et sans danger, traitez la source du danger pour éviter d'autres blessures. Par exemple, couvrez une casserole d'huile chaude."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: refroidir
+
+  - id: refroidir
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "Cool the burn with clean running water for at least 10 minutes, ideally 20 minutes."
+    texte:
+      fr: "Refroidissez la brûlure à l'eau courante propre pendant au moins 10 minutes, idéalement 20 minutes."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: pas_eau_glacee
+
+  - id: pas_eau_glacee
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "Do not use ice-cold water, as this may lead to hypothermia, particularly in children or in the case of large burns. Do not apply ice, as this may aggravate the injury."
+    texte:
+      fr: "N'utilisez pas d'eau glacée : elle peut provoquer une hypothermie, surtout chez les enfants ou si la brûlure est étendue. N'appliquez pas de glace : elle peut aggraver la blessure."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: sans_eau
+
+  - id: sans_eau
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "If there is no running water available, use alternative cool liquids (juice, milk) to cool the burn."
+    texte:
+      fr: "S'il n'y a pas d'eau courante, utilisez d'autres liquides frais (jus, lait) pour refroidir la brûlure."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: oeil
+
+  - id: oeil
+    source: {document: "IFRC Guidelines 2025, Burns, Chemical burn to eye", page: 291}
+    texte_source: "In the case of a chemical burn to the eye, immediately rinse the eye with sterile saline eye wash devices or clean running water. If only one eye is injured, be careful not to contaminate the other eye when rinsing."
+    texte:
+      fr: "En cas de brûlure chimique de l'œil, rincez immédiatement l'œil avec une solution saline stérile de lavage oculaire ou à l'eau courante propre. Si un seul œil est touché, veillez à ne pas contaminer l'autre en rinçant."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: appel
+
+  - id: appel
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "Access EMS if the burn is large, deep or close to the face, mouth, throat or genital area, or if it is the result of chemical products, electricity or flames."
+    texte:
+      fr: "Appelez les secours (141) si la brûlure est étendue, profonde ou proche du visage, de la bouche, de la gorge ou des parties génitales, ou si elle est due à des produits chimiques, à l'électricité ou à des flammes."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: retirer
+
+  - id: retirer
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "As long as they are not stuck to the skin, remove any clothing and jewellery on or near the burned skin. It will be much harder to remove jewellery once the inflammatory process has set in."
+    texte:
+      fr: "S'ils ne sont pas collés à la peau, retirez les vêtements et les bijoux qui sont sur la peau brûlée ou à côté. Les bijoux seront beaucoup plus difficiles à retirer une fois l'inflammation installée."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: couvrir
+
+  - id: couvrir
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "After cooling, cover the wound with a dressing that maintains moisture, contours easily to the wound and is non-stick (e.g.hydrogel)."
+    texte:
+      fr: "Après le refroidissement, couvrez la plaie avec un pansement qui garde l'humidité, épouse facilement la plaie et ne colle pas (par exemple un hydrogel)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: cloques
+
+  - id: cloques
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "If the burn has blisters, leave them intact and seek medical advice."
+    texte:
+      fr: "Si la brûlure présente des cloques, laissez-les intactes et demandez un avis médical."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: transport
+
+  - id: transport
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "If necessary, cover the burn with a wet cloth or plastic cling wrap while transporting the person to medical care."
+    texte:
+      fr: "Si nécessaire, couvrez la brûlure d'un linge mouillé ou de film plastique alimentaire pendant le transport de la personne vers un lieu de soins."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: rassurer
+
+  - id: rassurer
+    source: {document: "IFRC Guidelines 2025, Burns", page: 290}
+    texte_source: "Reassure the person and monitor their responsiveness, breathing and temperature, especially if it is a child or a vulnerable person (e.g. older adult, person with diabetes)."
+    texte:
+      fr: "Rassurez la personne et surveillez ses réactions, sa respiration et sa température, surtout si c'est un enfant ou une personne vulnérable (par exemple une personne âgée ou diabétique)."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true

@@ -13,7 +13,7 @@
 # ============================================================================
 
 id: etouffement
-version: "0.2.0"
+version: "0.3.0"
 status: NON_VALIDE
 source:
   organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
@@ -120,6 +120,16 @@ steps:
       ar: ""
       darija: ""
       ber: ""
+    next: doigts
+
+  - id: doigts
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "Only remove solid material in the airway with your fingers if you can see it. Do not blindly sweep the mouth with your fingers."
+    texte:
+      fr: "Ne retirez avec vos doigts un corps solide des voies aériennes que si vous le voyez. Ne balayez pas la bouche à l'aveugle avec vos doigts."
+      ar: ""
+      darija: ""
+      ber: ""
     next: ne_reagit_plus
 
   - id: ne_reagit_plus
@@ -130,13 +140,20 @@ steps:
       ar: ""
       darija: ""
       ber: ""
-    next: doigts
+    question: true
+    reponses:
+      OUI: apres
+      NON: arret_cardiaque/envoyer_dae
+    libelles:
+      OUI: "Elle réagit"
+      NON: "Elle ne réagit plus"
+    bilan: conscience
 
-  - id: doigts
-    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
-    texte_source: "Only remove solid material in the airway with your fingers if you can see it. Do not blindly sweep the mouth with your fingers."
+  - id: apres
+    source: {document: "IFRC Guidelines 2025, Choking, Access help", page: 241}
+    texte_source: "In the case of complete airway obstruction, always access EMS. The person may have internal injuries from the abdominal thrusts, or the object may have caused some damage to their airway."
     texte:
-      fr: "Ne retirez avec vos doigts un corps solide des voies aériennes que si vous le voyez. Ne balayez pas la bouche à l'aveugle avec vos doigts."
+      fr: "En cas d'obstruction complète, appelez toujours les secours (141). La personne peut avoir des blessures internes dues aux compressions abdominales, ou l'objet peut avoir abîmé ses voies aériennes."
       ar: ""
       darija: ""
       ber: ""

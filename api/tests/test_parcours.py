@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from app.api import creer_app
-from app.llm import ClassifieurOllama
+from app.llm import ClassifieurOllama, ClassifieurSimule
 from app.schemas import Etiquette, Scenario
 
 from .conftest import PREMIER_MESSAGE, envoyer, jusqu_a_question, ouvrir, reglages
@@ -65,16 +65,24 @@ def test_branche_respire(client, catalogue):
     h = ouvrir(client)
     jusqu_a_question(client, h, envoyer(client, h, texte=PREMIER_MESSAGE))
     jusqu_a_question(client, h, envoyer(client, h, etiquette="NON"))
+    # Elle respire : la suite vient de la fiche inconscience.
     c = envoyer(client, h, etiquette="RESPIRE")
-    cible = catalogue.fiche("arret_cardiaque").etape("respiration").reponses[Etiquette.RESPIRE]
-    assert c["step_id"] == cible and c["fin"] and c["reponses"] == []
+    assert (c["scenario"], c["step_id"]) == ("inconscience", "colonne")
+    assert c["texte"] == texte_fiche(catalogue, "colonne", "inconscience")
+    c = envoyer(client, h, etiquette="NON")
+    assert c["step_id"] == "tourner_cote"
+    c, _ = jusqu_a_question(client, h, c)
+    c = envoyer(client, h, etiquette="RESPIRE")
+    assert c["step_id"] == "surveiller" and c["fin"] and c["reponses"] == []
+    situation = client.get("/api/bilan", headers=h).json()["champs"]["situation"]
+    assert situation.startswith("inconscience") and "au départ : arrêt cardiaque" in situation
 
 
 def test_branche_conscient(client, catalogue):
     h = ouvrir(client)
     jusqu_a_question(client, h, envoyer(client, h, texte=PREMIER_MESSAGE))
     c = envoyer(client, h, etiquette="OUI")
-    assert c["step_id"] == catalogue.fiche("arret_cardiaque").etape("conscience").reponses[Etiquette.OUI]
+    assert c["type"] == "repli" and c["fin"]  # cas absent des sources BLS : 141
     assert client.get("/api/bilan", headers=h).json()["champs"]["conscience"] == "oui"
 
 
@@ -86,7 +94,66 @@ def test_parcours_etouffement(client, catalogue):
     c, _ = jusqu_a_question(client, h, c)
     assert c["question"]
     c, vus = jusqu_a_question(client, h, envoyer(client, h, etiquette="NON"))
-    assert c["fin"] and all(texte_fiche(catalogue, s, "etouffement") for s in vus)
+    assert c["step_id"] == "ne_reagit_plus" and all(texte_fiche(catalogue, s, "etouffement") for s in vus)
+    c = envoyer(client, h, etiquette="NON")
+    assert (c["scenario"], c["step_id"]) == ("arret_cardiaque", "envoyer_dae")
+
+
+@pytest.mark.parametrize(
+    "message, scenario",
+    [
+        ("il est tombé, il respire plus", "arret_cardiaque"),
+        ("elle s'étrangle avec une arête", "etouffement"),
+        ("il pisse le sang de la jambe", "hemorragie_externe"),
+        ("il s'est brûlé avec l'huile chaude", "brulure"),
+        ("ma mère est tombée dans les pommes", "inconscience"),
+        ("elle s'est évanouie", "inconscience"),
+        ("son visage est tout de travers et il parle mal", "avc"),
+    ],
+)
+def test_les_six_scenarios_ouvrent_leur_fiche(client, catalogue, message, scenario):
+    c = envoyer(client, ouvrir(client), texte=message)
+    assert (c["type"], c["scenario"]) == ("consigne", scenario)
+    assert c["texte"] == texte_fiche(catalogue, catalogue.fiche(scenario).premiere_etape, scenario)
+
+
+@pytest.mark.parametrize(
+    "message, boutons, attendu",
+    [
+        ("il saigne beaucoup de la jambe", ["SAIGNE", "NON"], ("inconscience", "voies_aeriennes")),
+        ("il saigne beaucoup de la jambe", ["NON", "OUI"], ("hemorragie_externe", "confort")),
+        ("il parle mal, visage paralysé", ["NON"], ("inconscience", "voies_aeriennes")),
+        ("elle s'est évanouie", ["NON", "NE_RESPIRE_PAS"], ("arret_cardiaque", "envoyer_dae")),
+        ("elle s'est évanouie", ["OUI"], (None, "repli")),
+    ],
+)
+def test_passages_entre_fiches(client, message, boutons, attendu):
+    h = ouvrir(client)
+    c = envoyer(client, h, texte=message)
+    for bouton in boutons:
+        c, _ = jusqu_a_question(client, h, c)
+        c = envoyer(client, h, etiquette=bouton)
+    assert c["step_id"] == attendu[1] and (attendu[0] is None or c["scenario"] == attendu[0])
+
+
+def test_toute_etape_mene_a_une_fin_ou_au_141(catalogue):
+    """Aucune boucle, aucune impasse : chaque chemin des 6 fiches se termine."""
+    def explorer(scenario, step_id, chemin):
+        assert (scenario, step_id) not in chemin, f"boucle : {chemin}"
+        etape = catalogue.fiche(scenario).etape(step_id)
+        for cible in [*(etape.reponses or {}).values(), etape.next]:
+            if cible and cible != "repli":
+                explorer(*catalogue.resoudre(scenario, cible), chemin | {(scenario, step_id)})
+
+    assert len(catalogue.fiches) == 6
+    for fiche in catalogue.fiches.values():
+        explorer(fiche.id.value, fiche.premiere_etape, frozenset())
+
+
+def test_saigne_plus_n_est_pas_saigne():
+    attendues = [Etiquette.SAIGNE, Etiquette.NON]
+    assert ClassifieurSimule().classer_reponse("ça saigne plus", attendues) is Etiquette.NON
+    assert ClassifieurSimule().classer_reponse("ça saigne encore", attendues) is Etiquette.SAIGNE
 
 
 def test_repli_141_premier_message_incompris(client, catalogue):
@@ -111,7 +178,8 @@ def test_repli_bouton_non_prevu_par_l_etape(client):
     assert envoyer(client, h, etiquette="SAIGNE")["type"] == "repli"
 
 
-def test_scenario_reconnu_sans_fiche_donne_le_repli(client):
+def test_scenario_reconnu_sans_fiche_donne_le_repli(client, app):
+    del app.state.catalogue.fiches[Scenario.BRULURE]
     h = ouvrir(client)
     c = envoyer(client, h, texte="il s'est brûlé avec l'huile chaude")
     assert c["type"] == "repli" and c["scenario"] == "brulure"

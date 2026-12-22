@@ -21,8 +21,9 @@
 #   consignes de compressions seules. La fiche suit donc la ligne
 #   « COMPRESSION-ONLY CPR » (ERC p. 8).
 #
-# Deux branches absentes des PDF, marquées [À VÉRIFIER] : la victime répond,
-# la victime respire normalement.
+# Deux branches absentes de l'ERC et du RCUK (BLS adulte) :
+#   - la victime répond : repli 141 ;
+#   - elle respire normalement : suite dans la fiche inconscience (IFRC p. 153).
 #
 # Après relecture : vérifier chaque traduction contre texte_source, remplir
 # ar / darija / ber (relus par un locuteur natif), incrémenter version, passer
@@ -30,7 +31,7 @@
 # ============================================================================
 
 id: arret_cardiaque
-version: "0.2.0"
+version: "0.3.0"
 status: NON_VALIDE
 source:
   organisme: "European Resuscitation Council (ERC)"
@@ -61,22 +62,12 @@ steps:
       ber: ""
     question: true
     reponses:
-      OUI: conscient
+      OUI: repli
       NON: appel
     libelles:
       OUI: "Elle répond"
       NON: "Elle ne répond pas"
     bilan: conscience
-
-  - id: conscient
-    source: {document: "ERC Guidelines 2025 Adult BLS / RCUK Adult BLS Guidelines 2025", page: "[À VÉRIFIER]"}
-    texte_source: "[À VÉRIFIER] Absent des deux documents."
-    texte:
-      fr: "[À VÉRIFIER] Les documents ERC 2025 et RCUK 2025 (BLS adulte) ne décrivent pas la conduite à tenir si la victime répond."
-      ar: ""
-      darija: ""
-      ber: ""
-    fin: true
 
   # ---------------------------------------- ALERT EMERGENCY SERVICES (RCUK p. 5)
   - id: appel
@@ -135,22 +126,12 @@ steps:
       ber: ""
     question: true
     reponses:
-      RESPIRE: respire_normalement
+      RESPIRE: inconscience/colonne
       NE_RESPIRE_PAS: envoyer_dae
     libelles:
       RESPIRE: "Respire normalement"
       NE_RESPIRE_PAS: "Ne respire pas normalement"
     bilan: respiration
-
-  - id: respire_normalement
-    source: {document: "ERC Guidelines 2025 Adult BLS / RCUK Adult BLS Guidelines 2025", page: "[À VÉRIFIER]"}
-    texte_source: "[À VÉRIFIER] Absent des deux documents."
-    texte:
-      fr: "[À VÉRIFIER] Les documents ERC 2025 et RCUK 2025 (BLS adulte) ne décrivent pas la conduite à tenir si la victime respire normalement."
-      ar: ""
-      darija: ""
-      ber: ""
-    fin: true
 
   # ------------------------------------------------------- SEND FOR AED (ERC p. 8)
   - id: envoyer_dae

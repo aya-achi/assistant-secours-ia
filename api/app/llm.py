@@ -136,10 +136,11 @@ def normaliser(texte: str) -> str:
 
 # Ordre important : le premier scénario reconnu l'emporte.
 MOTS_SCENARIO: list[tuple[Scenario, tuple[str, ...]]] = [
-    (Scenario.ETOUFFEMENT, (" etouff", " avale de travers", " coince dans la gorge", " s etrangle")),
-    (Scenario.AVC, (" avc ", " visage paralyse", " bouche de travers", " parle mal", " n arrive plus a parler")),
+    (Scenario.ETOUFFEMENT, (" etouff", " avale de travers", " coince dans la gorge", " etrangl")),
+    (Scenario.AVC, (" avc ", " visage paralyse", " visage tombe", " visage est tout de travers", " bouche de travers", " bouche tombe", " parle mal", " parle bizarre", " n arrive plus a parler", " bras engourdi")),
     (Scenario.BRULURE, (" brul", " eau bouillante", " huile chaude")),
     (Scenario.HEMORRAGIE_EXTERNE, (" saign", " hemorragie", " sang ", " pisse le sang")),
+    (Scenario.INCONSCIENCE, (" dans les pommes",)),  # avant « tombe », trop général
     (
         Scenario.ARRET_CARDIAQUE,
         (" respire pas", " respire plus", " repond pas", " repond plus", " tombe", " effondre", " arret cardiaque", " coeur "),
@@ -153,6 +154,7 @@ AFFICHAGE = {
     "respire pas": "ne respire pas", "respire plus": "ne respire plus", "repond pas": "ne répond pas",
     "repond plus": "ne répond plus", "tombe": "tombé", "effondre": "effondré", "coeur": "cœur",
     "evanoui": "évanoui", "perdu connaissance": "a perdu connaissance",
+    "etrangl": "s'étrangle", "visage tombe": "visage qui tombe", "visage est tout de travers": "visage de travers", "bras engourdi": "bras engourdi",
 }
 MOTS_MECANISME = {" tomb": "chute", " chute": "chute", " accident": "accident", " noy": "noyade", " electr": "électrisation"}
 MOTS_LOCALISATION = (
@@ -183,6 +185,8 @@ class ClassifieurSimule:
             etiquette = Etiquette.NE_RESPIRE_PAS
         elif " respire" in t:
             etiquette = Etiquette.RESPIRE
+        elif any(m in t for m in (" saigne plus", " saigne pas", " arrete de saigner")):
+            etiquette = Etiquette.NON
         elif " saign" in t or " sang " in t:
             etiquette = Etiquette.SAIGNE
         elif any(m in t for m in (" oui ", " ouais ", " yes ", " iyeh ", " wah ", " ih ")):

@@ -27,9 +27,9 @@
         <span class="visuellement-cache" data-i18n="langue">Langue</span>
         <select id="langue">
           <option value="fr">Français</option>
-          <option value="ar">العربية</option>
-          <option value="darija">الدارجة</option>
-          <option value="ber">ⵜⴰⵎⴰⵣⵉⵖⵜ</option>
+          <option value="ar" disabled>العربية (à venir)</option>
+          <option value="darija" disabled>الدارجة (à venir)</option>
+          <option value="ber" disabled>ⵜⴰⵎⴰⵣⵉⵖⵜ (à venir)</option>
         </select>
       </label>
     </div>
@@ -61,6 +61,8 @@
       <button type="button" class="bouton" id="bouton-bilan" data-i18n="bilan">Bilan</button>
       <button type="button" class="bouton" id="bouton-nouveau" data-i18n="nouvelle">Nouvelle urgence</button>
     </div>
+
+    <p class="avertissement" data-i18n="avertissement">Prototype étudiant : ce n'est pas un dispositif médical. En cas d'urgence, appelez le 141.</p>
 
     <p class="erreur" id="erreur" role="alert" hidden></p>
 

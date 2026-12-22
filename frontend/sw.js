@@ -1,6 +1,6 @@
 // Service worker : l'écran (numéros 141 / 15 / 112, GPS) reste disponible hors ligne.
 // Les appels /api ne sont jamais mis en cache : une consigne vient toujours de l'API.
-const CACHE = "secours-v1";
+const CACHE = "secours-v2";
 const COQUILLE = [
   "/", "/index.html", "/style.css", "/app.js", "/manifest.webmanifest", "/icon.svg",
   "/fonts/fraunces.woff2", "/fonts/plex-400.woff2", "/fonts/plex-600.woff2",

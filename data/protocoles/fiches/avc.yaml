@@ -1,0 +1,98 @@
+# ============================================================================
+# AVC
+#
+# Source : data/protocoles/IFRC_2025_First_Aid_Guidelines.pdf, p. 366 à 368.
+# Le texte fr traduit « texte_source » sans ajout ni retrait. L'IFRC dit « EMS »
+# sans numéro : « (141) » est ajouté. À RELIRE par l'équipe (status NON_VALIDE).
+# Cible « fiche/etape » : la suite se trouve dans une autre fiche. Cible « repli » : 141.
+#
+# Les trois signes FAST (p. 367) puis les étapes de la p. 368. Aucune réponse
+# négative à un signe n'arrête le parcours : l'app ne conclut jamais à l'absence d'AVC.
+# ============================================================================
+
+id: avc
+version: "0.1.0"
+status: NON_VALIDE
+source:
+  organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
+  document: "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke"
+  url: "[À VÉRIFIER : adresse du PDF IFRC]"
+  page: "366-368"
+
+steps:
+  - id: visage
+    source: {document: "IFRC Guidelines 2025, Stroke, FAST (Face)", page: 367}
+    texte_source: "Ask the person to smile or show their teeth. Check if the person’s mouth is crooked and whether one corner of their mouth is drooping."
+    texte:
+      fr: "Demandez à la personne de sourire ou de montrer ses dents. Vérifiez si sa bouche est de travers et si un coin de sa bouche tombe."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: bras
+
+  - id: bras
+    source: {document: "IFRC Guidelines 2025, Stroke, FAST (Arm)", page: 367}
+    texte_source: "Ask the person to extend both arms at the same time, straight out in front of them and ask them to turn their palms upwards. Carefully look if one arm is sagging or drifting around."
+    texte:
+      fr: "Demandez à la personne de tendre les deux bras en même temps, droit devant elle, et de tourner ses paumes vers le haut. Regardez attentivement si un bras s'affaisse ou dérive."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: parole
+
+  - id: parole
+    source: {document: "IFRC Guidelines 2025, Stroke, FAST (Speech)", page: 367}
+    texte_source: "Ask the person or companions if there are any changes in their speech."
+    texte:
+      fr: "Demandez à la personne ou à ses proches si sa façon de parler a changé."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: appel
+
+  - id: appel
+    source: {document: "IFRC Guidelines 2025, Stroke", page: 368}
+    texte_source: "If you suspect a stroke, access EMS immediately. Note the time it started."
+    texte:
+      fr: "Si vous suspectez un AVC, appelez immédiatement les secours (141). Notez l'heure à laquelle il a commencé."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: position
+
+  - id: position
+    source: {document: "IFRC Guidelines 2025, Stroke", page: 368}
+    texte_source: "Help the person get into the best possible position, keeping in mind the person’s comfort and physical and cognitive abilities. Support them if they are at risk of falling."
+    texte:
+      fr: "Aidez la personne à se mettre dans la meilleure position possible, en tenant compte de son confort et de ses capacités physiques et cognitives. Soutenez-la si elle risque de tomber."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: reaction
+
+  - id: reaction
+    source: {document: "IFRC Guidelines 2025, Stroke", page: 368}
+    texte_source: "If the person becomes unresponsive, open their airway and check their breathing."
+    texte:
+      fr: "Si la personne ne réagit plus, ouvrez ses voies aériennes et vérifiez sa respiration."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      OUI: surveiller
+      NON: inconscience/voies_aeriennes
+    libelles:
+      OUI: "Elle réagit"
+      NON: "Elle ne réagit plus"
+    bilan: conscience
+
+  - id: surveiller
+    source: {document: "IFRC Guidelines 2025, Stroke", page: 368}
+    texte_source: "Monitor the person’s breathing and reassure them. Keep talking to the person."
+    texte:
+      fr: "Surveillez la respiration de la personne et rassurez-la. Continuez à lui parler."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true

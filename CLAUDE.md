@@ -1,14 +1,11 @@
 # Assistant Secours IA
 
 Chatbot agentique de TALN pour les premiers secours au Maroc (Tanger, repère : ENSA Tanger).
-Projet de l'Équipe 14, ENSA Tanger, Génie Informatique.
+Démarré par l'Équipe 14 (ENSA Tanger), continué par Aya Achi comme projet portfolio.
+Prototype : ce n'est pas un dispositif médical.
 
-Documents de référence, par ordre de priorité :
-1. Le sujet du prof (référence absolue).
-2. Le rapport du Sprint 0 (besoins F1 à F14, conception, technologies).
-
-Jalon en cours : avancement 1, lundi 14 décembre 2026. Démo du scénario ARRÊT CARDIAQUE
-de bout en bout, en texte français, sur la stack Docker complète.
+Version portfolio : projet simple, en français, 6 scénarios. Le cahier des charges du cours ne s'applique plus.
+Hors périmètre (pistes futures) : voix, amazigh, traductions, hors ligne, supervision, modèle fine-tuné.
 
 ## Règle absolue
 
@@ -25,6 +22,7 @@ de bout en bout, en texte français, sur la stack Docker complète.
   et passe une fiche à `VALIDE`.
 - Sortie du LLM invalide ou hors énumération : traitée comme `INCONNU`, sans exception visible.
 - `INCONNU`, à n'importe quelle étape : repli « Appelez le 141 ».
+- Point absent des sources : la branche mène à `repli`, jamais à un texte inventé.
 
 ## Architecture
 
@@ -68,6 +66,8 @@ de bout en bout, en texte français, sur la stack Docker complète.
 - `steps`, liste d'étapes :
   - `id`, `texte` (`fr`, `ar`, `darija`, `ber`), `question` (bool)
   - `reponses` (`{OUI: id_etape, NON: id_etape}`) ou `next`
+  - cible d'une réponse ou de `next` : `etape`, `autre_fiche/etape` ou `repli` (141)
+  - `texte_source` (phrase anglaise d'origine), `source` (document + page), `libelles` des boutons
   - `bilan` (champ rempli par la réponse), `fin` (bool)
 
 ## Frontend (PWA, JavaScript sans framework)
@@ -104,7 +104,7 @@ Objectif du rapport : moins de 3 s entre la réponse du témoin et la consigne s
 
 ## Méthode de travail
 
-- Avancer étape par étape (0 à 8). À la fin de chaque étape : s'arrêter, résumer, expliquer les
-  fichiers créés (l'équipe doit pouvoir les défendre devant le prof), attendre la validation.
+- Un lot à la fois : tests verts, commit, push sur `main`, résumé chiffré.
+- Un résultat non mesuré s'écrit « non mesuré ».
 - Les tests pytest tournent sans Ollama ni Docker (LLM simulé, Qdrant en mémoire).
 - Ne jamais committer `.env`.

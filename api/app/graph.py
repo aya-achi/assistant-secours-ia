@@ -43,7 +43,8 @@ class EtatSession(TypedDict, total=False):
     etiquette: str | None  # bouton pressé : court-circuite le LLM
     lang: str
     # état persistant
-    scenario: str | None
+    scenario: str | None  # fiche en cours : change quand une étape mène à une autre fiche
+    scenario_initial: str | None  # classement du premier message, gardé pour le bilan
     etape: str | None
     entites: dict
     bilan: dict
@@ -130,10 +131,17 @@ def construire_graphe(catalogue: Catalogue, store: StoreFiches, llm: Classifieur
         log.info("scénario : %s (fiche %s)", scenario.value, "trouvée" if fiche else "absente")
         return {
             "scenario": None if scenario is Scenario.INCONNU else scenario.value,
+            "scenario_initial": None if scenario is Scenario.INCONNU else scenario.value,
             "entites": entites,
             "bilan": {},
             "etape": fiche.premiere_etape if fiche else ETAPE_REPLI,
         }
+
+    def aller_a(scenario: str, cible: str) -> dict:
+        if cible == ETAPE_REPLI:
+            return {"etape": ETAPE_REPLI}
+        nouveau, step_id = catalogue.resoudre(scenario, cible)  # cibles vérifiées au chargement
+        return {"scenario": nouveau, "etape": step_id}
 
     def avancer(etat: EtatSession) -> dict:
         fiche = catalogue.fiche(etat["scenario"])
@@ -142,7 +150,7 @@ def construire_graphe(catalogue: Catalogue, store: StoreFiches, llm: Classifieur
             return {"etape": ETAPE_REPLI}
         if not etape.question:
             # Étape sans question : « Suivant » ou n'importe quel message passe à la suivante.
-            return {"etape": etape.next}
+            return aller_a(etat["scenario"], etape.next)
         if etat.get("etiquette"):
             etiquette = Etiquette(etat["etiquette"])
         else:
@@ -157,7 +165,7 @@ def construire_graphe(catalogue: Catalogue, store: StoreFiches, llm: Classifieur
         bilan = dict(etat.get("bilan") or {})
         if etape.bilan:
             bilan[etape.bilan] = etiquette.value
-        return {"etape": etape.reponses[etiquette], "bilan": bilan}
+        return {**aller_a(etat["scenario"], etape.reponses[etiquette]), "bilan": bilan}
 
     def emettre(etat: EtatSession) -> dict:
         lang = etat.get("lang") or Langue.FR.value

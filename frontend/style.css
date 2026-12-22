@@ -115,6 +115,8 @@ h2 { font-family: var(--titre); font-weight: 400; font-size: 1.1rem; margin: 0 0
 .consigne.repli .consigne-texte { font-size: 2rem; }
 .consigne.repli .consigne-statut { color: var(--creme); border-color: var(--creme); }
 
+.avertissement { margin: 0 0 1rem; padding-top: 0.75rem; border-top: 1.5px solid var(--sable); color: var(--taupe); font-size: 0.9rem; }
+
 /* ---------------------------------------------------------------- boutons */
 .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
 .reponses:empty { display: none; }

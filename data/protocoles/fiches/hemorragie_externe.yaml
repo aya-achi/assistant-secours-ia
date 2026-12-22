@@ -1,0 +1,156 @@
+# ============================================================================
+# HÉMORRAGIE EXTERNE
+#
+# Source : data/protocoles/IFRC_2025_First_Aid_Guidelines.pdf, p. 256 à 258.
+# Le texte fr traduit « texte_source » sans ajout ni retrait. L'IFRC dit « EMS »
+# sans numéro : « (141) » est ajouté. À RELIRE par l'équipe (status NON_VALIDE).
+# Cible « fiche/etape » : la suite se trouve dans une autre fiche. Cible « repli » : 141.
+#
+# Ordre des étapes de la p. 257, avec deux précautions placées avant le geste
+# (se protéger, objet planté) et la vérification de la réaction (p. 258) placée
+# avant la dernière étape.
+# ============================================================================
+
+id: hemorragie_externe
+version: "0.1.0"
+status: NON_VALIDE
+source:
+  organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
+  document: "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding"
+  url: "[À VÉRIFIER : adresse du PDF IFRC]"
+  page: "256-258"
+
+steps:
+  - id: demander_appuyer
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Ask the person to apply direct pressure to their injury with their hands."
+    texte:
+      fr: "Demandez à la personne d'appuyer directement sur sa blessure avec ses mains."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: allonger
+
+  - id: allonger
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Help the person to lie down."
+    texte:
+      fr: "Aidez la personne à s'allonger."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: appel
+
+  - id: appel
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Access EMS."
+    texte:
+      fr: "Appelez les secours (141)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: se_proteger
+
+  - id: se_proteger
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 256}
+    texte_source: "First aid providers should protect themselves from the person’s blood by putting on gloves or covering their hands (e.g. with plastic bags, bandages or clothing)."
+    texte:
+      fr: "Protégez-vous du sang de la personne en mettant des gants ou en couvrant vos mains (par exemple avec des sacs en plastique, des bandages ou des vêtements)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: objet_plante
+
+  - id: objet_plante
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "First aid providers should apply pressure around an embedded object (e.g. a knife) to stabilize the object. Avoid removing the object."
+    texte:
+      fr: "Si un objet est planté dans la plaie (par exemple un couteau), appuyez autour de l'objet pour le stabiliser. Évitez de le retirer."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: appuyer
+
+  - id: appuyer
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Apply direct pressure to the bleed."
+    texte:
+      fr: "Appuyez directement sur le saignement."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: second_pansement
+
+  - id: second_pansement
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "If blood soaks through the dressing, apply a second dressing over the first one and apply greater pressure."
+    texte:
+      fr: "Si le sang traverse le pansement, posez un second pansement par-dessus le premier et appuyez plus fort."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      SAIGNE: garrot
+      NON: reaction
+    libelles:
+      SAIGNE: "Ça saigne encore"
+      NON: "Ça ne saigne plus"
+    bilan: saignement
+
+  - id: garrot
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "If direct pressure is ineffective and the person is bleeding from an arm or leg, consider applying a tourniquet or haemostatic dressing, if available. Continue to put direct pressure on the bleed."
+    texte:
+      fr: "Si la pression directe ne suffit pas et que la personne saigne d'un bras ou d'une jambe, envisagez de poser un garrot ou un pansement hémostatique, si vous en avez un. Continuez d'appuyer directement sur le saignement."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: second_garrot
+
+  - id: second_garrot
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "In the case that a tourniquet is ineffective, you can add a second tourniquet above the first."
+    texte:
+      fr: "Si un garrot ne suffit pas, vous pouvez en ajouter un second au-dessus du premier."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: garder_garrot
+
+  - id: garder_garrot
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Once a tourniquet has been applied, keep it in place until EMS arrive."
+    texte:
+      fr: "Une fois le garrot posé, laissez-le en place jusqu'à l'arrivée des secours."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: reaction
+
+  - id: reaction
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 258}
+    texte_source: "If the injured person becomes unresponsive, open their airway and check for breathing after stopping the bleeding."
+    texte:
+      fr: "Si la personne blessée ne réagit plus, ouvrez ses voies aériennes et vérifiez sa respiration après avoir arrêté le saignement."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      OUI: confort
+      NON: inconscience/voies_aeriennes
+    libelles:
+      OUI: "Elle réagit"
+      NON: "Elle ne réagit plus"
+    bilan: conscience
+
+  - id: confort
+    source: {document: "IFRC Guidelines 2025, Severe bleeding", page: 257}
+    texte_source: "Shock is likely to develop from significant bleeding. Help the person into a comfortable position and keep them warm by wrapping them in clothing or blankets if necessary."
+    texte:
+      fr: "Un état de choc risque d'apparaître après un saignement important. Aidez la personne à se mettre dans une position confortable et gardez-la au chaud en l'enveloppant de vêtements ou de couvertures si nécessaire."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true
