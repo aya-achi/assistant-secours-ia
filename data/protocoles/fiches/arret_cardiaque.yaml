@@ -1,0 +1,350 @@
+# ============================================================================
+# ARRÊT CARDIAQUE : fiche à RELIRE par l'équipe (status NON_VALIDE).
+#
+# Sources (PDF rangés dans data/protocoles/) :
+#   - ERC_2025_Adult_BLS.pdf : European Resuscitation Council Guidelines 2025,
+#     Adult Basic Life Support, Resuscitation 215 (2025) 110771.
+#     Séquence suivie : « Fig. 7 – BLS step by step », pages 8 et 9
+#     (même ordre que l'algorithme « Fig. 3 – Universal BLS algorithm », page 5).
+#   - RCUK_2025_Adult_BLS.pdf : Resuscitation Council UK, Adult basic life support
+#     Guidelines 2025 (version britannique de l'ERC, publiée le 27 octobre 2025).
+#     Utilisé pour l'étape « appel » : c'est lui qui donne le numéro (999 -> 141).
+#
+# Méthode : une action par étape, dans l'ordre de la Fig. 7. Le texte fr est une
+# traduction fidèle de « texte_source » (phrase originale), sans ajout ni retrait.
+# Seule adaptation : 999 remplacé par 141.
+#
+# Partie omise de la Fig. 7 (choix à confirmer par l'équipe) :
+#   « COMBINE RESCUE BREATHING WITH CHEST COMPRESSIONS » (ERC p. 9) est réservé aux
+#   sauveteurs formés (« If you are trained to do so »). Le RCUK p. 5 indique que
+#   l'opérateur doit supposer que l'appelant ne sait pas faire la RCP et donner des
+#   consignes de compressions seules. La fiche suit donc la ligne
+#   « COMPRESSION-ONLY CPR » (ERC p. 8).
+#
+# Deux branches absentes des PDF, marquées [À VÉRIFIER] : la victime répond,
+# la victime respire normalement.
+#
+# Après relecture : vérifier chaque traduction contre texte_source, remplir
+# ar / darija / ber (relus par un locuteur natif), incrémenter version, passer
+# status à VALIDE, relancer l'ingestion.
+# ============================================================================
+
+id: arret_cardiaque
+version: "0.2.0"
+status: NON_VALIDE
+source:
+  organisme: "European Resuscitation Council (ERC)"
+  document: "ERC Guidelines 2025 Adult Basic Life Support, Fig. 7 BLS step by step"
+  url: "https://doi.org/10.1016/j.resuscitation.2025.110771"
+  page: "8-9"
+
+steps:
+  # ----------------------------------------------------------- SAFETY (ERC p. 8)
+  - id: securite
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (SAFETY)", page: 8}
+    texte_source: "Make sure that you, the victim and bystanders are safe"
+    texte:
+      fr: "Assurez-vous que vous-même, la victime et les personnes présentes êtes en sécurité."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: conscience
+
+  # --------------------------------------------------------- RESPONSE (ERC p. 8)
+  - id: conscience
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (RESPONSE)", page: 8}
+    texte_source: "Shake the victim gently by the shoulders and ask loudly: “Are you all right?”"
+    texte:
+      fr: "Secouez doucement la victime par les épaules et demandez-lui à voix haute : « Est-ce que ça va ? »"
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      OUI: conscient
+      NON: appel
+    libelles:
+      OUI: "Elle répond"
+      NON: "Elle ne répond pas"
+    bilan: conscience
+
+  - id: conscient
+    source: {document: "ERC Guidelines 2025 Adult BLS / RCUK Adult BLS Guidelines 2025", page: "[À VÉRIFIER]"}
+    texte_source: "[À VÉRIFIER] Absent des deux documents."
+    texte:
+      fr: "[À VÉRIFIER] Les documents ERC 2025 et RCUK 2025 (BLS adulte) ne décrivent pas la conduite à tenir si la victime répond."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true
+
+  # ---------------------------------------- ALERT EMERGENCY SERVICES (RCUK p. 5)
+  - id: appel
+    source:
+      organisme: "Resuscitation Council UK (RCUK)"
+      document: "RCUK Adult basic life support Guidelines 2025, Alerting the ambulance service"
+      url: "[À VÉRIFIER : adresse de la page RCUK]"
+      page: 5
+    texte_source: "If you have a mobile phone, activate the speaker function and call 999 without delay."
+    texte:
+      fr: "Si vous avez un téléphone portable, activez le haut-parleur et appelez le 141 sans attendre."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: rester
+
+  - id: rester
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (ALERT EMERGENCY SERVICES)", page: 8}
+    texte_source: "Stay with the victim if possible"
+    texte:
+      fr: "Restez avec la victime si possible."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: sur_le_dos
+
+  # ----------------------------------------------------------- AIRWAY (ERC p. 8)
+  - id: sur_le_dos
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (AIRWAY)", page: 8}
+    texte_source: "If there is no response, position the victim on their back"
+    texte:
+      fr: "S'il n'y a pas de réponse, placez la victime sur le dos."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: voies_aeriennes
+
+  - id: voies_aeriennes
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (AIRWAY)", page: 8}
+    texte_source: "With your hand on the forehead and your fingertips under the point of the chin, gently tilt the victim’s head backwards, lifting the chin to open the airway"
+    texte:
+      fr: "Avec votre main sur le front et le bout de vos doigts sous la pointe du menton, basculez doucement la tête de la victime en arrière, en soulevant le menton pour ouvrir les voies aériennes."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: respiration
+
+  # -------------------------------------------------------- BREATHING (ERC p. 8)
+  - id: respiration
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (BREATHING)", page: 8}
+    texte_source: "Look, listen and feel for breathing for no more than 10 seconds. A victim who is barely breathing, or taking infrequent, slow and noisy gasps, is not breathing normally"
+    texte:
+      fr: "Regardez, écoutez et sentez s'il respire, pendant 10 secondes au maximum. Une victime qui respire à peine, ou qui a des inspirations rares, lentes et bruyantes, ne respire pas normalement."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    reponses:
+      RESPIRE: respire_normalement
+      NE_RESPIRE_PAS: envoyer_dae
+    libelles:
+      RESPIRE: "Respire normalement"
+      NE_RESPIRE_PAS: "Ne respire pas normalement"
+    bilan: respiration
+
+  - id: respire_normalement
+    source: {document: "ERC Guidelines 2025 Adult BLS / RCUK Adult BLS Guidelines 2025", page: "[À VÉRIFIER]"}
+    texte_source: "[À VÉRIFIER] Absent des deux documents."
+    texte:
+      fr: "[À VÉRIFIER] Les documents ERC 2025 et RCUK 2025 (BLS adulte) ne décrivent pas la conduite à tenir si la victime respire normalement."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true
+
+  # ------------------------------------------------------- SEND FOR AED (ERC p. 8)
+  - id: envoyer_dae
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (SEND FOR AED)", page: 8}
+    texte_source: "Send someone to find and bring back an AED, if available"
+    texte:
+      fr: "Envoyez quelqu'un chercher et rapporter un défibrillateur automatisé externe (DAE), s'il y en a un."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: dae_seul
+
+  - id: dae_seul
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (SEND FOR AED)", page: 8}
+    texte_source: "If you are on your own, fetch an AED only if you can get and apply it within one minute; otherwise, start CPR immediately"
+    texte:
+      fr: "Si vous êtes seul, n'allez chercher un DAE que si vous pouvez le récupérer et le poser en moins d'une minute ; sinon, commencez immédiatement la réanimation cardio-pulmonaire (RCP)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: a_genoux
+
+  # ------------------------------------------------------- CIRCULATION (ERC p. 8)
+  - id: a_genoux
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Kneel by the side of the victim"
+    texte:
+      fr: "Agenouillez-vous à côté de la victime."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: premiere_main
+
+  - id: premiere_main
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Place the heel of one hand in the centre of the victim’s chest - this is the lower half of the victim’s breastbone (sternum)"
+    texte:
+      fr: "Placez le talon d'une main au centre de la poitrine de la victime : c'est la moitié inférieure de son sternum."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: deuxieme_main
+
+  - id: deuxieme_main
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Place the heel of your other hand on top of the first hand and interlock your fingers"
+    texte:
+      fr: "Placez le talon de votre autre main sur la première main et entrecroisez vos doigts."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: bras_tendus
+
+  - id: bras_tendus
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Keep your arms straight"
+    texte:
+      fr: "Gardez les bras tendus."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: compression
+
+  - id: compression
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Position yourself vertically above the victim’s chest and press down on the sternum at least 5 cm (but not more than 6 cm)"
+    texte:
+      fr: "Placez-vous à la verticale de la poitrine de la victime et enfoncez le sternum d'au moins 5 cm (mais pas plus de 6 cm)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: relacher
+
+  - id: relacher
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "After each compression, release all the pressure on the chest without losing contact between your hand and the chest"
+    texte:
+      fr: "Après chaque compression, relâchez toute la pression sur la poitrine sans perdre le contact entre votre main et la poitrine."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: rythme
+
+  - id: rythme
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (CIRCULATION)", page: 8}
+    texte_source: "Repeat at a rate of 100-120 min−1"
+    texte:
+      fr: "Répétez à un rythme de 100 à 120 par minute."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: compressions_seules
+
+  # --------------------------------------------- COMPRESSION-ONLY CPR (ERC p. 8)
+  - id: compressions_seules
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (COMPRESSION-ONLY CPR)", page: 8}
+    texte_source: "If you are untrained, or unable to give rescue breaths, give chest-compression-only CPR (continuous compressions at a rate of 100-120 min−1)"
+    texte:
+      fr: "Si vous n'êtes pas formé, ou si vous ne pouvez pas faire d'insufflations, faites une RCP avec compressions thoraciques seules (compressions continues à un rythme de 100 à 120 par minute)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: dae_arrive
+
+  # --------------------------------------------------- WHEN AED ARRIVES (ERC p. 9)
+  - id: dae_arrive
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (WHEN AED ARRIVES)", page: 9}
+    texte_source: "As soon as the AED arrives, switch it on and attach the electrode pads to the victim’s bare chest"
+    texte:
+      fr: "Dès que le DAE arrive, allumez-le et collez les électrodes sur la poitrine nue de la victime."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: dae_plusieurs
+
+  - id: dae_plusieurs
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (WHEN AED ARRIVES)", page: 9}
+    texte_source: "If more than one rescuer is present, CPR should be continued whilst the electrode pads are being attached to the chest"
+    texte:
+      fr: "Si plusieurs sauveteurs sont présents, la RCP doit être poursuivie pendant que l'on colle les électrodes sur la poitrine."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: dae_suivre
+
+  # ---------------------------------- FOLLOW THE SPOKEN/VISUAL DIRECTIONS (ERC p. 9)
+  - id: dae_suivre
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (FOLLOW THE SPOKEN/VISUAL DIRECTIONS)", page: 9}
+    texte_source: "Follow the spoken and visual directions given by the AED"
+    texte:
+      fr: "Suivez les instructions vocales et visuelles données par le DAE."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: choc_personne
+
+  - id: choc_personne
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (FOLLOW THE SPOKEN/VISUAL DIRECTIONS)", page: 9}
+    texte_source: "If a shock is advised, ensure that neither you nor anyone else is touching the victim"
+    texte:
+      fr: "Si un choc est conseillé, assurez-vous que ni vous ni personne d'autre ne touche la victime."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: choc_bouton
+
+  - id: choc_bouton
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (FOLLOW THE SPOKEN/VISUAL DIRECTIONS)", page: 9}
+    texte_source: "Push the shock button as directed"
+    texte:
+      fr: "Appuyez sur le bouton de choc comme indiqué."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: apres_choc
+
+  - id: apres_choc
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (FOLLOW THE SPOKEN/VISUAL DIRECTIONS)", page: 9}
+    texte_source: "Then immediately resume CPR as directed by the AED"
+    texte:
+      fr: "Puis reprenez immédiatement la RCP comme l'indique le DAE."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: sans_choc
+
+  # --------------------------------------------------- IF NO SHOCK IS ADVISED (ERC p. 9)
+  - id: sans_choc
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (IF NO SHOCK IS ADVISED)", page: 9}
+    texte_source: "If no shock is advised, immediately resume CPR and continue as directed by the AED"
+    texte:
+      fr: "Si aucun choc n'est conseillé, reprenez immédiatement la RCP et continuez comme l'indique le DAE."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: sans_dae
+
+  # --------------------------------------------------- IF NO AED IS AVAILABLE (ERC p. 9)
+  - id: sans_dae
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (IF NO AED IS AVAILABLE)", page: 9}
+    texte_source: "If no AED is available, or whilst waiting for one to arrive, continue CPR"
+    texte:
+      fr: "Si aucun DAE n'est disponible, ou en attendant qu'il arrive, continuez la RCP."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: ne_pas_arreter
+
+  - id: ne_pas_arreter
+    source: {document: "ERC Guidelines 2025 Adult BLS, Fig. 7 (IF NO AED IS AVAILABLE)", page: 9}
+    texte_source: "Do not interrupt resuscitation until: A healthcare professional tells you to stop OR The victim is definitely waking up, moving, opening eyes, and breathing normally OR You become exhausted"
+    texte:
+      fr: "N'interrompez pas la réanimation jusqu'à ce que : un professionnel de santé vous dise d'arrêter, OU la victime se réveille vraiment, bouge, ouvre les yeux et respire normalement, OU vous soyez épuisé."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true

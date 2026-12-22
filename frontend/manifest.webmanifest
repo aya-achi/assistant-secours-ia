@@ -1,0 +1,15 @@
+{
+  "name": "Assistant Secours IA",
+  "short_name": "Secours IA",
+  "description": "Guidage pas à pas en attendant les secours (141, 15, 112).",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EEE3",
+  "theme_color": "#A8352B",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

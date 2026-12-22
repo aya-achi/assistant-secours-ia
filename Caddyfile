@@ -1,0 +1,46 @@
+{
+	# Le certificat racine s'installe sur le PC, pas dans le conteneur.
+	skip_install_trust
+}
+
+localhost {
+	tls internal
+	encode gzip
+
+	# Pas de HSTS sur localhost : il forcerait HTTPS pour tous les autres projets locaux du PC.
+	header {
+		Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "geolocation=(self), microphone=(self), camera=()"
+		-Server
+	}
+
+	# Route interne : jamais accessible depuis l'extérieur.
+	handle /api/auth/* {
+		respond 404
+	}
+
+	# Routes sans jeton : ouvrir une session et contrôler la santé.
+	@sans_jeton path /api/session /api/health
+	handle @sans_jeton {
+		reverse_proxy api:8000
+	}
+
+	# Tout le reste de l'API : Caddy fait d'abord valider le jeton et le débit.
+	# Sans réponse 2xx de /auth/check, la requête n'atteint jamais la route demandée.
+	handle /api/* {
+		forward_auth api:8000 {
+			uri /api/auth/check
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		# Revalidation à chaque chargement : jamais d'interface périmée après une mise à jour.
+		header Cache-Control "no-cache"
+		root * /srv
+		file_server
+	}
+}

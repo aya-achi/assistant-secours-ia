@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+
+# PDF officiels : droits d'auteur, à placer à la main (voir les en-têtes des fiches)
+data/protocoles/*.pdf
+*.crt
+*.log

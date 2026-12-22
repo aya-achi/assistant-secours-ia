@@ -1,0 +1,143 @@
+# ============================================================================
+# ÉTOUFFEMENT (adulte et enfant) : fiche à RELIRE par l'équipe (status NON_VALIDE).
+#
+# Source : data/protocoles/IFRC_2025_First_Aid_Guidelines.pdf
+#   IFRC International First Aid, Resuscitation and Education Guidelines 2025,
+#   chapitre FIRST AID, section « Choking », pages 238 à 241.
+#   Séquence suivie : « Early recognition » (p. 239) puis « First aid steps,
+#   Adults and children » (p. 240). La partie « Babies » n'est pas couverte.
+#
+# Le texte fr est une traduction fidèle de « texte_source ». L'IFRC dit
+# « emergency medical services (EMS) » sans numéro : « (141) » a été ajouté
+# aux étapes concernées [À VÉRIFIER par l'équipe].
+# ============================================================================
+
+id: etouffement
+version: "0.2.0"
+status: NON_VALIDE
+source:
+  organisme: "International Federation of Red Cross and Red Crescent Societies (IFRC)"
+  document: "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Choking"
+  url: "[À VÉRIFIER : adresse du PDF IFRC]"
+  page: "238-241"
+
+steps:
+  - id: demander
+    source: {document: "IFRC Guidelines 2025, Choking, Early recognition", page: 239}
+    texte_source: "Ask the person: “Are you choking?”"
+    texte:
+      fr: "Demandez à la personne : « Est-ce que vous vous étouffez ? »"
+      ar: ""
+      darija: ""
+      ber: ""
+    next: signes
+
+  - id: signes
+    source: {document: "IFRC Guidelines 2025, Choking, Early recognition", page: 239}
+    texte_source: "Partial airway obstruction: weak or forceful coughing; can speak or cry out; makes high-pitched noises while inhaling, but is still able to breathe. Complete airway obstruction: unable to cough, speak, cry or breathe; clutches the throat with one or both hands; panic; bluish colour to the skin of the lips, ears, fingers and toes; becomes unresponsive if the blockage is not removed"
+    texte:
+      fr: "Obstruction partielle : toux faible ou forte ; peut parler ou crier ; fait des bruits aigus en inspirant, mais peut encore respirer. Obstruction complète : ne peut ni tousser, ni parler, ni crier, ni respirer ; se tient la gorge d'une main ou des deux ; panique ; peau des lèvres, des oreilles, des doigts et des orteils de couleur bleutée ; perd connaissance si l'obstruction n'est pas retirée."
+      ar: ""
+      darija: ""
+      ber: ""
+    question: true
+    # [À VÉRIFIER] Correspondance des étiquettes choisie pour l'app :
+    # OUI = obstruction partielle, NON = obstruction complète.
+    reponses:
+      OUI: partielle_tousser
+      NON: complete_dos
+    libelles:
+      OUI: "Obstruction partielle"
+      NON: "Obstruction complète"
+
+  # ------------------------------------------------ Partial airway obstruction (p. 240)
+  - id: partielle_tousser
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "Encourage the person to cough to clear the blockage."
+    texte:
+      fr: "Encouragez la personne à tousser pour dégager l'obstruction."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: partielle_surveiller
+
+  - id: partielle_surveiller
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "Monitor the person until they improve, as it could develop into a complete airway obstruction."
+    texte:
+      fr: "Surveillez la personne jusqu'à ce que son état s'améliore, car l'obstruction pourrait devenir complète."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: partielle_laisser
+
+  - id: partielle_laisser
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "If the person has partial airway obstruction, avoid taking action as they may be able to clear the airway more effectively on their own. Consider calling EMS."
+    texte:
+      fr: "Si la personne a une obstruction partielle, évitez d'intervenir, car elle peut dégager ses voies aériennes plus efficacement seule. Envisagez d'appeler les secours (141)."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true
+
+  # ----------------------------------------------- Complete airway obstruction (p. 240)
+  - id: complete_dos
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "If the person cannot cough, speak or breathe, give up to five firm blows between their shoulder blades."
+    texte:
+      fr: "Si la personne ne peut ni tousser, ni parler, ni respirer, donnez jusqu'à cinq tapes fermes entre ses omoplates."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: complete_abdomen
+
+  - id: complete_abdomen
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "If the back blows are unsuccessful, give up to five abdominal thrusts by putting your fist between their ribs and their belly button and pulling it sharply inward and upward using the other hand."
+    texte:
+      fr: "Si les tapes dans le dos ne suffisent pas, faites jusqu'à cinq compressions abdominales : placez votre poing entre ses côtes et son nombril, et tirez-le d'un coup sec vers l'intérieur et vers le haut avec l'autre main."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: complete_appel
+
+  - id: complete_appel
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "If the abdominal thrusts are unsuccessful, immediately access emergency medical services (EMS)."
+    texte:
+      fr: "Si les compressions abdominales ne suffisent pas, appelez immédiatement les secours (141)."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: complete_alterner
+
+  - id: complete_alterner
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "Continue alternating between five back blows and five abdominal thrusts until the blockage clears or the person becomes unresponsive."
+    texte:
+      fr: "Continuez en alternant cinq tapes dans le dos et cinq compressions abdominales, jusqu'à ce que l'obstruction se dégage ou que la personne ne réagisse plus."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: ne_reagit_plus
+
+  - id: ne_reagit_plus
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "If the person becomes unresponsive, give standard CPR."
+    texte:
+      fr: "Si la personne ne réagit plus, pratiquez une réanimation cardio-pulmonaire (RCP) standard."
+      ar: ""
+      darija: ""
+      ber: ""
+    next: doigts
+
+  - id: doigts
+    source: {document: "IFRC Guidelines 2025, Choking, First aid steps, Adults and children", page: 240}
+    texte_source: "Only remove solid material in the airway with your fingers if you can see it. Do not blindly sweep the mouth with your fingers."
+    texte:
+      fr: "Ne retirez avec vos doigts un corps solide des voies aériennes que si vous le voyez. Ne balayez pas la bouche à l'aveugle avec vos doigts."
+      ar: ""
+      darija: ""
+      ber: ""
+    fin: true

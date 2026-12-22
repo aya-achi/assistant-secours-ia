@@ -1,0 +1,159 @@
+/* Charte du rapport Sprint 0. Rouge réservé à l'urgence. Pas de dégradés, pas d'ombres, pas d'emojis. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/plex-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/plex-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --rouge: #A8352B;
+  --encre: #1F1B17;
+  --creme: #F4EEE3;
+  --sable: #EDE5D6;
+  --taupe: #6E655B;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+[lang="ar"] body, [lang="ar"], html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+html[data-langue="ber"] body { font-family: "Noto Sans Tifinagh", Ebrima, var(--texte); }
+
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- urgence */
+.urgence {
+  background: var(--rouge);
+  color: var(--creme);
+  padding: 0.75rem 1rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.urgence-titre { margin: 0 0 0.6rem; font-weight: 600; font-size: 1rem; }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.numero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 4.5rem; padding: 0.4rem;
+  border: 2px solid var(--creme); border-radius: 6px;
+  color: var(--creme); text-decoration: none;
+}
+.numero:first-child { background: var(--creme); color: var(--rouge); }
+.numero-chiffre { font-family: var(--titre); font-size: 2rem; line-height: 1; font-weight: 600; }
+.numero-nom { font-size: 0.8rem; text-align: center; margin-top: 0.2rem; }
+.numero:focus-visible, .bouton:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--encre); outline-offset: 2px;
+}
+.urgence .numero:focus-visible { outline-color: var(--creme); }
+
+/* ---------------------------------------------------------------- contenu */
+main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+
+.barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.marque { margin: 0; font-family: var(--titre); font-size: 1.35rem; }
+.marque em { color: var(--rouge); }
+select {
+  font: inherit; font-size: 1rem; color: var(--encre); background: var(--creme);
+  border: 1.5px solid var(--encre); border-radius: 6px; padding: 0.45rem 0.6rem; min-height: 2.75rem;
+}
+
+h2 { font-family: var(--titre); font-weight: 400; font-size: 1.1rem; margin: 0 0 0.25rem; }
+
+.position { border-top: 1.5px solid var(--encre); padding: 0.75rem 0; }
+.coords {
+  margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; text-align: start;
+}
+.aide { margin: 0.2rem 0 0; color: var(--taupe); font-size: 0.95rem; }
+
+.consigne {
+  background: var(--sable);
+  border-inline-start: 6px solid var(--encre);
+  padding: 1.1rem 1.1rem 1rem;
+  margin: 0.5rem 0 1rem;
+  border-radius: 4px;
+}
+.consigne-etiquette { margin: 0 0 0.4rem; color: var(--taupe); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.consigne-texte { margin: 0; font-size: 1.75rem; line-height: 1.3; font-weight: 600; }
+.consigne-source { margin: 0.75rem 0 0; color: var(--taupe); font-size: 0.85rem; }
+.consigne-statut {
+  display: inline-block; margin: 0.6rem 0 0; padding: 0.15rem 0.5rem;
+  border: 1.5px solid var(--taupe); border-radius: 4px; color: var(--taupe); font-size: 0.85rem;
+}
+.consigne-statut[hidden] { display: none; }
+
+.consigne.repli { background: var(--rouge); border-inline-start-color: var(--encre); color: var(--creme); }
+.consigne.repli .consigne-etiquette, .consigne.repli .consigne-source { color: var(--creme); }
+.consigne.repli .consigne-texte { font-size: 2rem; }
+.consigne.repli .consigne-statut { color: var(--creme); border-color: var(--creme); }
+
+/* ---------------------------------------------------------------- boutons */
+.reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
+.reponses:empty { display: none; }
+.reponses .bouton { min-height: 4.5rem; font-size: 1.35rem; }
+.reponses .bouton:only-child { grid-column: 1 / -1; }
+
+.bouton {
+  font: inherit; font-weight: 600; cursor: pointer;
+  min-height: 3.5rem; padding: 0.6rem 1rem;
+  background: var(--creme); color: var(--encre);
+  border: 2px solid var(--encre); border-radius: 6px;
+}
+.bouton:hover { background: var(--sable); }
+.bouton-plein, .reponses .bouton { background: var(--encre); color: var(--creme); }
+.bouton-plein:hover, .reponses .bouton:hover { background: #3a332c; }
+.bouton:disabled { opacity: 0.5; cursor: wait; }
+
+.saisie { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.saisie input {
+  flex: 1; min-width: 0; font: inherit; font-size: 1.15rem;
+  padding: 0.6rem 0.8rem; min-height: 3.5rem;
+  border: 2px solid var(--encre); border-radius: 6px; background: #fffdf8; color: var(--encre);
+}
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
+.erreur { margin: 1rem 0 0; padding: 0.75rem 1rem; border: 2px solid var(--rouge); color: var(--rouge); font-weight: 600; border-radius: 6px; }
+.erreur[hidden], .bilan[hidden], .saisie[hidden] { display: none; }
+
+.bilan { margin-top: 1.25rem; border-top: 1.5px solid var(--encre); padding-top: 1rem; }
+.bilan-texte {
+  white-space: pre-wrap; font-family: var(--texte); font-size: 1.15rem; line-height: 1.6;
+  background: var(--sable); padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1rem;
+}
+
+@media (min-width: 40rem) {
+  .consigne-texte { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consigne { transition: background-color 0.2s; }
+}

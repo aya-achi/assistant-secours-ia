@@ -1,0 +1,15 @@
+# Messages de l'application qui ne viennent pas d'une fiche.
+# Ce ne sont pas des gestes de secours : le repli renvoie vers le 141 et le
+# haut-parleur, comme le demande le sujet. Ils passent par le même contrôle
+# de sortie que les fiches : l'API n'envoie que ces textes ou ceux des fiches.
+# Traductions : à faire relire par un locuteur natif ("" = le fr s'affiche).
+
+version: "0.1.0"
+status: NON_VALIDE
+
+messages:
+  repli:
+    fr: "Appelez le 141 (SAMU) maintenant, téléphone en haut-parleur."
+    ar: ""
+    darija: ""
+    ber: ""

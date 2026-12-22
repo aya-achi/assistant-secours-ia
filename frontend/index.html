@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#A8352B">
+  <title>Assistant Secours IA</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- F1 : numéros d'urgence visibles dès l'ouverture, avant tout message et même hors ligne. -->
+  <header class="urgence">
+    <p class="urgence-titre" data-i18n="appel">Appelez maintenant, téléphone en haut-parleur</p>
+    <nav class="numeros" aria-label="Numéros d'urgence">
+      <a class="numero" href="tel:141"><span class="numero-chiffre">141</span><span class="numero-nom">SAMU</span></a>
+      <a class="numero" href="tel:15"><span class="numero-chiffre">15</span><span class="numero-nom" data-i18n="pompiers">Protection Civile</span></a>
+      <a class="numero" href="tel:112"><span class="numero-chiffre">112</span><span class="numero-nom" data-i18n="mobile">Depuis un mobile</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="barre">
+      <p class="marque">Assistant <em>Secours</em> IA</p>
+      <label class="langue">
+        <span class="visuellement-cache" data-i18n="langue">Langue</span>
+        <select id="langue">
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+          <option value="darija">الدارجة</option>
+          <option value="ber">ⵜⴰⵎⴰⵣⵉⵖⵜ</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- F2 : position GPS en grand, à dicter au régulateur. -->
+    <section class="position" aria-live="polite">
+      <h2 data-i18n="position">Votre position</h2>
+      <p class="coords" id="coords">…</p>
+      <p class="aide" id="gps-aide">Recherche de la position…</p>
+    </section>
+
+    <!-- F4 : une seule consigne à la fois. -->
+    <section class="consigne" id="consigne" aria-live="assertive">
+      <p class="consigne-etiquette" id="consigne-etiquette">Décrivez la situation</p>
+      <p class="consigne-texte" id="consigne-texte">Que se passe-t-il ? Écrivez quelques mots.</p>
+      <p class="consigne-source" id="consigne-source"></p>
+      <p class="consigne-statut" id="consigne-statut" hidden data-i18n="non_valide">Fiche non validée : texte provisoire</p>
+    </section>
+
+    <div class="reponses" id="reponses"></div>
+
+    <form class="saisie" id="saisie" autocomplete="off">
+      <label for="saisie-texte" class="visuellement-cache" data-i18n="votre_message">Votre message</label>
+      <input id="saisie-texte" name="texte" maxlength="500" enterkeyhint="send" data-i18n-placeholder="placeholder" placeholder="Ex. : il est tombé, il ne répond pas">
+      <button type="submit" class="bouton bouton-plein" data-i18n="envoyer">Envoyer</button>
+    </form>
+
+    <div class="actions">
+      <button type="button" class="bouton" id="bouton-bilan" data-i18n="bilan">Bilan</button>
+      <button type="button" class="bouton" id="bouton-nouveau" data-i18n="nouvelle">Nouvelle urgence</button>
+    </div>
+
+    <p class="erreur" id="erreur" role="alert" hidden></p>
+
+    <!-- F7 : bilan secouriste, lisible à voix haute. -->
+    <section class="bilan" id="bilan" hidden aria-labelledby="bilan-titre">
+      <h2 id="bilan-titre" data-i18n="bilan_titre">Bilan à lire au 141</h2>
+      <pre class="bilan-texte" id="bilan-texte"></pre>
+      <button type="button" class="bouton" id="bouton-fermer-bilan" data-i18n="fermer">Fermer</button>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
