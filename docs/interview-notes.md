@@ -4,8 +4,6 @@ Dix questions probables, avec des réponses courtes. Chaque chiffre vient du cod
 
 **Le projet en une phrase :** un assistant de premiers secours où l'IA reconnaît la situation, mais n'écrit jamais la consigne.
 
-<!-- Chiffres provisoires (français synthétique) : à mettre à jour après le calcul final. -->
-
 ## 1. Pourquoi ne pas laisser le LLM répondre directement ?
 
 Parce qu'il peut inventer un geste dangereux avec assurance. Ici, l'IA ne fait que choisir une étiquette dans une liste fermée. Le texte affiché est lu dans une fiche tirée des guidelines ERC, RCUK et IFRC 2025, avec la page.
@@ -16,15 +14,17 @@ Juste avant l'envoi, `verifier_sortie` compare le texte, les boutons, la source 
 
 ## 3. Pourquoi la similarité plutôt qu'un LLM pour reconnaître le scénario ?
 
-Je les ai comparés sur 35 messages. La similarité a 91 % d'exactitude, contre 80 % pour `qwen2.5:3b`. Elle affiche 1 mauvaise fiche contre 7, et répond en 0,22 s en moyenne contre 10,70 s, sur un PC sans carte graphique. En contrepartie, elle renvoie au 141 pour 2 vraies urgences sur 30 ; le LLM, jamais.
+Je les ai comparés. Sur 35 messages français synthétiques, la similarité a 91 % d'exactitude, contre 80 % pour `qwen2.5:3b`. Avec le seuil de l'app, elle affiche 1 mauvaise fiche contre 7. Elle répond en 0,17 s en moyenne contre 10,18 s, sur un PC sans carte graphique. Elle est aussi explicable : je peux montrer la phrase d'exemple qui a décidé.
 
 ## 4. Comment avez-vous choisi le seuil de confiance ?
 
-Il est réglé sur 21 messages réservés à cela, et les scores portent sur 35 autres. Le script teste les seuils possibles et garde celui qui donne le plus de bonnes décisions : 0,64. À égalité, il prend le plus haut, car renvoyer au 141 est moins grave que se tromper de fiche.
+Il est réglé sur des messages réservés à cela, jamais sur les messages notés. Le script garde le seuil qui donne le plus de bonnes décisions ; à égalité, le plus haut, car renvoyer au 141 est moins grave que se tromper de fiche. Réglé sur 21 messages français, il vaut 0,64 : c'est celui de l'app. En ajoutant 14 messages de darija au réglage, il descend à 0,551 et devient moins sûr en français : 3 mauvaises fiches au lieu de 1. J'ai donc gardé 0,64, puisque l'app est en français.
 
-## 5. Quelles sont les faiblesses de votre évaluation ?
+## 5. Que donne votre évaluation sur de vrais messages, et quelles sont ses faiblesses ?
 
-Le jeu est petit : un message vaut presque 3 points. Les messages sont synthétiques, et leur auteur a aussi écrit les phrases d'exemple, ce qui avantage la similarité. C'est pourquoi le rapport prévoit une catégorie séparée pour des messages écrits par une humaine sans voir les exemples. Elle n'est pas encore mesurée.
+Mal, et c'est le résultat le plus instructif. J'ai testé 20 messages réels, tous en darija avec des lettres latines. La similarité en reconnaît 2 sur 20 et renvoie presque tout au 141. Le LLM en reconnaît 4 sur 20, mais affiche 16 mauvaises fiches : il répond « inconscience » à 17 messages. Aucune des deux méthodes n'est utilisable en darija, donc l'app reste en français.
+
+Les faiblesses : le jeu est petit, les messages réels viennent d'une seule personne, et je n'ai pas de messages réels en français. Les phrases d'exemple étaient seulement en français ; l'effet d'exemples en darija n'est pas mesuré.
 
 ## 6. À quoi sert LangGraph ici ?
 
@@ -44,7 +44,7 @@ L'app renvoie au 141. Si Ollama ou Qdrant ne répond pas, ou si la sortie du mod
 
 ## 10. Que feriez-vous avant une vraie mise en service ?
 
-D'abord, faire valider les fiches par des professionnels de santé : elles sont encore marquées NON_VALIDE. Ensuite, évaluer sur de vrais messages, en français et en darija. Enfin, traiter les messages vagues : 2 pièges ambigus sur 12 ouvrent une fiche au lieu du 141.
+D'abord, faire valider les fiches par des professionnels de santé : elles sont encore marquées NON_VALIDE. Ensuite, améliorer la darija : ajouter des phrases d'exemple relues, puis mesurer à nouveau sur des messages réels nouveaux, écrits par plusieurs personnes. Enfin, traiter les messages vagues : 2 pièges ambigus sur 12 ouvrent une fiche au lieu du 141.
 
 ---
 

@@ -1,1 +1,21 @@
 ﻿id,langue,ecriture,usage,scenario,message,origine
+reel-01,darija,latin,test,etouffement,baba ta7 ou kitkhnaq,humaine
+reel-02,darija,latin,test,inconscience,mama skhfat wlkn katnfes,humaine
+reel-03,darija,latin,test,brulure,sa7bi t7raq b l3afya d lbota,humaine
+reel-04,darija,latin,test,etouffement,khti chrbat lma u w7ala u kats3ol bzf u rj3at 7amra,humaine
+reel-05,darija,latin,test,etouffement,khay sgher kla derham u kijif,humaine
+reel-06,darija,latin,test,inconscience,lqit jarti tay7a f lard ghayba walakin katnfes,humaine
+reel-07,darija,latin,test,brulure,khti t7rqt b la cire,humaine
+reel-08,darija,latin,test,arret_cardiaque,jdi ta7 u mqkqsm3ch qalbo,humaine
+reel-09,darija,latin,test,arret_cardiaque,jdati makatnfsch,humaine
+reel-10,darija,latin,test,hemorragie_externe,khuya ta7 f toilette u kikhrj dem bzf mn jbehtu,humaine
+reel-11,darija,latin,test,hemorragie_externe,sahbti ta7t b pikala u dem bzf f rejla,humaine
+reel-12,darija,latin,test,INCONNU,kifach n3yt l ambulance,humaine
+reel-13,darija,latin,test,arret_cardiaque,wahd rajl tay7 f lard makitnfsch,humaine
+reel-14,darija,latin,test,inconscience,wahd lbent jata dokha u skhfat,humaine
+reel-15,darija,latin,test,brulure,7reqt yde b lma skhon,humaine
+reel-16,darija,latin,test,avc,baba kitr3d u wjho 3waj,humaine
+reel-17,darija,latin,test,avc,oustad makiqdrchi y7rek nes dyal wjhu,humaine
+reel-18,darija,latin,test,avc,jdi tchlel mn ydu u ejlu d limen,humaine
+reel-19,darija,latin,test,INCONNU,fin ja l hopital,humaine
+reel-20,darija,latin,test,hemorragie_externe,drebt yde b lmous,humaine

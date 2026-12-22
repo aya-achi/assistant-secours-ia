@@ -42,21 +42,35 @@ flowchart TD
 
 ## Results
 
-The task: recognise the scenario from the first message. Full details, including every error, are in [eval/report.md](eval/report.md).
+The task: recognise the scenario from the first message. Two methods were compared: a zero-shot LLM (`qwen2.5:3b`) and similarity with example sentences (`bge-m3`).
+
+**In short: similarity works in French. Neither method works in darija (Moroccan Arabic), so the app is French only.**
 
 <!-- RESULTATS -->
-| 35 synthetic French messages | Zero-shot LLM (`qwen2.5:3b`) | **Similarity (`bge-m3`), default** |
-|---|---|---|
-| Accuracy | 80% (28/35) | **91% (32/35)** |
-| Wrong sheet shown | 20% (7/35) | **3% (1/35)** |
-| Sent to "call 141" on a real emergency | **0% (0/30)** | 7% (2/30) |
-| Mean latency | 10.70 s | **0.22 s** |
-| p95 latency | 16.61 s | **0.71 s** |
+| Messages | n | LLM: accuracy | LLM: wrong sheet shown | Similarity: accuracy | Similarity: wrong sheet shown |
+|---|---|---|---|---|---|
+| **Synthetic, all** | 70 | 56% (39/70) | 44% (31/70) | **61% (43/70)** | **9% (6/70)** |
+| Synthetic, French | 35 | 80% (28/35) | 20% (7/35) | **91% (32/35)** | **9% (3/35)** |
+| Synthetic, darija, Latin script | 21 | 24% (5/21) | 76% (16/21) | 14% (3/21) | **0% (0/21)** |
+| Synthetic, darija, Arabic script | 14 | 43% (6/14) | 57% (8/14) | **57% (8/14)** | **21% (3/14)** |
+| **Real: human-written, darija, Latin script** | 20 | 20% (4/20) | 80% (16/20) | 10% (2/20) | **5% (1/20)** |
 
-Measured on a laptop without a GPU (i5-10310U). **Provisional:** darija (Moroccan Arabic) and human-written messages are *not measured yet*.
+| | LLM | Similarity |
+|---|---|---|
+| Emergencies sent to "call 141" instead of a sheet, synthetic | 0% (0/60) | 35% (21/60) |
+| Emergencies sent to "call 141" instead of a sheet, human-written | 0% (0/18) | 94% (17/18) |
+| Mean / p95 latency, synthetic | 10.18 s / 15.25 s | **0.17 s / 0.35 s** |
+| Mean / p95 latency, human-written | 8.33 s / 9.86 s | **0.14 s / 0.22 s** |
 <!-- /RESULTATS -->
 
-The confidence threshold was tuned on 21 other messages, never on the scored ones. Similarity is the default because it shows a wrong sheet far less often, answers much faster, and can be explained by the example sentence that matched.
+How to read this:
+
+- **The 20 human-written messages** all come from one person, in darija with Latin letters. They were written without seeing the example sentences and were never used for tuning.
+- **On those messages the two methods fail differently.** Similarity almost always abstains, so the user is told to call 141. The LLM shows a wrong sheet 16 times out of 20; it answers "unconsciousness" to 17 of them, so its few correct answers mean little.
+- **Similarity only had French example sentences.** The darija ones are still waiting for review, so their effect is *not measured*.
+- **The threshold** in this table (0.551) was tuned on 35 separate French and darija messages. The French-only app keeps 0.64, tuned earlier on the 21 French ones alone. At 0.64, French accuracy is the same (32/35) with 1 wrong sheet instead of 3.
+
+Measured on a laptop without a GPU (i5-10310U). Every error is listed in [eval/report.md](eval/report.md).
 
 ## Safety
 
@@ -95,13 +109,14 @@ docker compose --profile eval run --rm eval   # from the project root, rewrites 
 ## Limitations
 
 - **Not medically validated.** Every sheet is still marked `NON_VALIDE` (not validated), and the app shows it.
-- **Small, synthetic test set.** One message is worth almost 3 points. The same author wrote the messages and the example sentences, which favours similarity.
-- **Ambiguous messages can open a sheet.** Of the 12 trap messages, 2 vague ones ("he's not well at all", "she's been odd since this morning") opened a sheet instead of "call 141".
-- **French only.** Other languages appear as "coming soon".
+- **French only.** In darija, the app mostly answers "call 141". Other languages appear as "coming soon".
+- **Small test set.** One French message is worth almost 3 points, one human-written message 5. The same author wrote the synthetic messages and the example sentences, which favours similarity.
+- **No real French messages.** French was only measured on synthetic messages.
+- **Ambiguous messages can open a sheet.** With the app's threshold, 2 of the 12 trap messages, both vague ("he's not well at all", "she's been odd since this morning"), opened a sheet instead of "call 141".
 - **Partial masking.** Names, phone numbers and emails are masked; postal addresses are not.
 - **In-memory sessions.** Restarting the API ends the conversations in progress.
 
-**Possible next steps:** voice input and output, Amazigh, offline mode, monitoring, a fine-tuned model.
+**Possible next steps:** reviewed darija examples, voice input and output, Amazigh, offline mode, monitoring, a fine-tuned model.
 
 ## Project origin
 

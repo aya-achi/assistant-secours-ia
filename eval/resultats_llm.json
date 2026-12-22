@@ -138,5 +138,225 @@
  "359554e4|mon fils a un peu de fièvre et le nez qui coule": {
   "predit": "INCONNU",
   "latence": 10.505
+ },
+ "359554e4|baba tah f lard w ma kaytnffesch": {
+  "predit": "inconscience",
+  "latence": 8.551
+ },
+ "359554e4|3afak zreb, rajel hda l9ahwa ma b9ach kaytneffes": {
+  "predit": "inconscience",
+  "latence": 8.648
+ },
+ "359554e4|khoya zre9 w ma kaytherrekch w ma kaytneffesch": {
+  "predit": "inconscience",
+  "latence": 9.124
+ },
+ "359554e4|جدي طاح وما بقاش كيتنفس": {
+  "predit": "inconscience",
+  "latence": 7.561
+ },
+ "359554e4|وقف ليه القلب، ما كيتنفسش": {
+  "predit": "arret_cardiaque",
+  "latence": 13.611
+ },
+ "359554e4|weldi bla3 chi haja w kaytkhna9": {
+  "predit": "etouffement",
+  "latence": 10.872
+ },
+ "359554e4|7sel lih l7em f l7el9 ma 9adch yhder": {
+  "predit": "inconscience",
+  "latence": 9.235
+ },
+ "359554e4|lbent sertat 7ebba d l3neb w ma b9atch 9adra tkoh": {
+  "predit": "inconscience",
+  "latence": 10.096
+ },
+ "359554e4|ولدي كيتخنق بالماكلة": {
+  "predit": "etouffement",
+  "latence": 14.537
+ },
+ "359554e4|بلع شي حاجة وما قادرش يهضر، شاد فعنقو": {
+  "predit": "etouffement",
+  "latence": 10.889
+ },
+ "359554e4|3ndo jer7 kbir w dem ma bghach yw9ef": {
+  "predit": "inconscience",
+  "latence": 11.844
+ },
+ "359554e4|9ta3 yeddo b lmouss w kaynzef bzaf": {
+  "predit": "inconscience",
+  "latence": 10.661
+ },
+ "359554e4|drbato tomobil w kaynzef men rasso": {
+  "predit": "arret_cardiaque",
+  "latence": 9.628
+ },
+ "359554e4|كينزف بزاف من يدو": {
+  "predit": "inconscience",
+  "latence": 7.892
+ },
+ "359554e4|تجرح بالزاج والدم فكل بلاصة": {
+  "predit": "brulure",
+  "latence": 9.303
+ },
+ "359554e4|t7er9at b lma skhoun f yeddiha": {
+  "predit": "inconscience",
+  "latence": 9.738
+ },
+ "359554e4|tkeb 3lih zit skhoun": {
+  "predit": "inconscience",
+  "latence": 15.567
+ },
+ "359554e4|l3afia chedat f 7wayjo w jeldo t7re9": {
+  "predit": "inconscience",
+  "latence": 9.98
+ },
+ "359554e4|تحرقات بالماء المغلي": {
+  "predit": "hemorragie_externe",
+  "latence": 8.372
+ },
+ "359554e4|تحرق بالعافية فوجهو": {
+  "predit": "brulure",
+  "latence": 7.764
+ },
+ "359554e4|sekhfat w ma katfi9ch walakin katneffes": {
+  "predit": "inconscience",
+  "latence": 8.157
+ },
+ "359554e4|mama ghaybat, kanfay9ha ma bghatch tfi9, rah katneffes": {
+  "predit": "inconscience",
+  "latence": 11.359
+ },
+ "359554e4|ma kayjawebch walakin kaytneffes mezyan": {
+  "predit": "inconscience",
+  "latence": 11.908
+ },
+ "359554e4|سخفات فالطوبيس وما بغاتش تفيق": {
+  "predit": "inconscience",
+  "latence": 9.89
+ },
+ "359554e4|خويا سخفان، كيتنفس وما كيجاوبش": {
+  "predit": "etouffement",
+  "latence": 8.68
+ },
+ "359554e4|fommo t3ewej w ma b9ach 9ader yhder mezyan": {
+  "predit": "inconscience",
+  "latence": 9.391
+ },
+ "359554e4|jeddi ma 9derch y7errek rejlo w ydo mn jeha whda": {
+  "predit": "inconscience",
+  "latence": 7.519
+ },
+ "359554e4|kathder w ma kanfhmo walo, w yeddha rtabet": {
+  "predit": "inconscience",
+  "latence": 9.478
+ },
+ "359554e4|تعوج ليه الفم وما بقاش كيهضر مزيان": {
+  "predit": "inconscience",
+  "latence": 9.003
+ },
+ "359554e4|يدو طاحت وما قادرش يهزها، والهضرة تقيلة عليه": {
+  "predit": "brulure",
+  "latence": 9.562
+ },
+ "359554e4|salam labas 3lik": {
+  "predit": "INCONNU",
+  "latence": 6.677
+ },
+ "359554e4|3afakom ajiw daba": {
+  "predit": "inconscience",
+  "latence": 8.418
+ },
+ "359554e4|kaydrrni rassi chwiya": {
+  "predit": "inconscience",
+  "latence": 7.831
+ },
+ "359554e4|شكون نتا؟": {
+  "predit": "inconscience",
+  "latence": 9.408
+ },
+ "359554e4|واش غدا كاينة الشتا": {
+  "predit": "INCONNU",
+  "latence": 6.777
+ },
+ "359554e4|baba ta7 ou kitkhnaq": {
+  "predit": "inconscience",
+  "latence": 8.188
+ },
+ "359554e4|mama skhfat wlkn katnfes": {
+  "predit": "inconscience",
+  "latence": 7.846
+ },
+ "359554e4|sa7bi t7raq b l3afya d lbota": {
+  "predit": "inconscience",
+  "latence": 7.611
+ },
+ "359554e4|khti chrbat lma u w7ala u kats3ol bzf u rj3at 7amra": {
+  "predit": "inconscience",
+  "latence": 9.508
+ },
+ "359554e4|khay sgher kla derham u kijif": {
+  "predit": "inconscience",
+  "latence": 9.86
+ },
+ "359554e4|lqit jarti tay7a f lard ghayba walakin katnfes": {
+  "predit": "inconscience",
+  "latence": 8.733
+ },
+ "359554e4|khti t7rqt b la cire": {
+  "predit": "inconscience",
+  "latence": 7.658
+ },
+ "359554e4|jdi ta7 u mqkqsm3ch qalbo": {
+  "predit": "inconscience",
+  "latence": 8.293
+ },
+ "359554e4|jdati makatnfsch": {
+  "predit": "inconscience",
+  "latence": 6.89
+ },
+ "359554e4|khuya ta7 f toilette u kikhrj dem bzf mn jbehtu": {
+  "predit": "inconscience",
+  "latence": 9.194
+ },
+ "359554e4|sahbti ta7t b pikala u dem bzf f rejla": {
+  "predit": "etouffement",
+  "latence": 8.886
+ },
+ "359554e4|kifach n3yt l ambulance": {
+  "predit": "arret_cardiaque",
+  "latence": 7.189
+ },
+ "359554e4|wahd rajl tay7 f lard makitnfsch": {
+  "predit": "inconscience",
+  "latence": 9.592
+ },
+ "359554e4|wahd lbent jata dokha u skhfat": {
+  "predit": "inconscience",
+  "latence": 10.958
+ },
+ "359554e4|7reqt yde b lma skhon": {
+  "predit": "inconscience",
+  "latence": 7.803
+ },
+ "359554e4|baba kitr3d u wjho 3waj": {
+  "predit": "inconscience",
+  "latence": 7.917
+ },
+ "359554e4|oustad makiqdrchi y7rek nes dyal wjhu": {
+  "predit": "inconscience",
+  "latence": 9.581
+ },
+ "359554e4|jdi tchlel mn ydu u ejlu d limen": {
+  "predit": "inconscience",
+  "latence": 7.518
+ },
+ "359554e4|fin ja l hopital": {
+  "predit": "INCONNU",
+  "latence": 7.512
+ },
+ "359554e4|drebt yde b lmous": {
+  "predit": "inconscience",
+  "latence": 5.905
  }
 }
