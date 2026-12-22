@@ -1,50 +1,50 @@
 ﻿id,langue,ecriture,usage,scenario,message,origine,correction,relu
-da-01,darija,latin,test,arret_cardiaque,baba tah f lard w ma kaytnffesch,synthétique,,
-da-02,darija,latin,test,arret_cardiaque,"3afak zreb, rajel hda l9ahwa ma b9ach kaytneffes",synthétique,,
-da-03,darija,latin,reglage,arret_cardiaque,"9elbo wqef, ma kayn nefs",synthétique,,
-da-04,darija,latin,test,arret_cardiaque,khoya zre9 w ma kaytherrekch w ma kaytneffesch,synthétique,,
-da-05,darija,arabe,test,arret_cardiaque,جدي طاح وما بقاش كيتنفس,synthétique,,
-da-06,darija,arabe,reglage,arret_cardiaque,عافاك دغيا، ما كاينش النفس وصدرو ما كيتحركش,synthétique,,
-da-07,darija,arabe,test,arret_cardiaque,وقف ليه القلب، ما كيتنفسش,synthétique,,
-da-08,darija,latin,test,etouffement,weldi bla3 chi haja w kaykhtane9,synthétique,,
-da-09,darija,latin,test,etouffement,7sel lih l7em f l7el9 ma 9adch yhder,synthétique,,
-da-10,darija,latin,reglage,etouffement,3ndo chi haja hasla f gorjto w kaykhtane9,synthétique,,
-da-11,darija,latin,test,etouffement,lbent sret 7ebba d l3neb w ma b9atch 9adra tkoh,synthétique,,
-da-12,darija,arabe,test,etouffement,ولدي كيتخنق بالماكلة,synthétique,,
-da-13,darija,arabe,reglage,etouffement,حصلات ليها شوكة ديال الحوت فالحلق,synthétique,,
-da-14,darija,arabe,test,etouffement,بلع شي حاجة وما قادرش يهضر، شاد فعنقو,synthétique,,
-da-15,darija,latin,test,hemorragie_externe,3ndo jer7 kbir w dem ma bghach yw9ef,synthétique,,
-da-16,darija,latin,test,hemorragie_externe,9ta3 yeddo b lmouss w kaynzef bzaf,synthétique,,
-da-17,darija,latin,reglage,hemorragie_externe,dem bzaf kaykhrej men rejlo,synthétique,,
-da-18,darija,latin,test,hemorragie_externe,drbato tomobil w kaynzef men rasso,synthétique,,
-da-19,darija,arabe,test,hemorragie_externe,كينزف بزاف من يدو,synthétique,,
-da-20,darija,arabe,reglage,hemorragie_externe,الدم كيخرج بزاف وما بغاش يوقف,synthétique,,
-da-21,darija,arabe,test,hemorragie_externe,تجرح بالزاج والدم فكل بلاصة,synthétique,,
-da-22,darija,latin,test,brulure,t7er9at b lma skhoun f yeddiha,synthétique,,
-da-23,darija,latin,test,brulure,tkeb 3lih zit skhoun,synthétique,,
-da-24,darija,latin,reglage,brulure,weldi 7et yeddo 3la lfourno w t7re9,synthétique,,
-da-25,darija,latin,test,brulure,l3afia chedat f 7wayjo w jeldo t7re9,synthétique,,
-da-26,darija,arabe,test,brulure,تحرقات بالماء المغلي,synthétique,,
-da-27,darija,arabe,reglage,brulure,تكب عليها أتاي سخون وتحرقات فرجليها,synthétique,,
-da-28,darija,arabe,test,brulure,تحرق بالعافية فوجهو,synthétique,,
-da-29,darija,latin,test,inconscience,sekhfat w ma katfi9ch walakin katneffes,synthétique,,
-da-30,darija,latin,test,inconscience,"mama ghaybat, kanfay9ha ma bghatch tfi9, rah katneffes",synthétique,,
-da-31,darija,latin,reglage,inconscience,tah sekhfan men s7ed,synthétique,,
-da-32,darija,latin,test,inconscience,ma kayjawebch walakin kaytneffes mezyan,synthétique,,
-da-33,darija,arabe,test,inconscience,سخفات فالطوبيس وما بغاتش تفيق,synthétique,,
-da-34,darija,arabe,reglage,inconscience,غاب على الوعي ولكن كيتنفس,synthétique,,
-da-35,darija,arabe,test,inconscience,خويا سخفان، كيتنفس وما كيجاوبش,synthétique,,
-da-36,darija,latin,test,avc,fommo t3ewej w ma b9ach 9ader yhder mezyan,synthétique,,
-da-37,darija,latin,test,avc,jeddi ma 9ader y7errek yeddo w rejlo mn jiha we7da,synthétique,,
-da-38,darija,latin,reglage,avc,wejhha t3ewej 3la ghefla,synthétique,,
-da-39,darija,latin,test,avc,"kathder w ma kanfhmo walo, w yeddha rtabet",synthétique,,
-da-40,darija,arabe,test,avc,تعوج ليه الفم وما بقاش كيهضر مزيان,synthétique,,
-da-41,darija,arabe,reglage,avc,ما بقاتش كتحس بنص ديال جسمها,synthétique,,
-da-42,darija,arabe,test,avc,يدو طاحت وما قادرش يهزها، والهضرة تقيلة عليه,synthétique,,
-da-43,darija,latin,test,INCONNU,salam labas 3lik,synthétique,,
-da-44,darija,latin,test,INCONNU,3afakom ajiw daba,synthétique,,
-da-45,darija,latin,reglage,INCONNU,fin kayna chi pharmacie 9riba,synthétique,,
-da-46,darija,latin,test,INCONNU,kaydrrni rassi chwiya,synthétique,,
-da-47,darija,arabe,test,INCONNU,شكون نتا؟,synthétique,,
-da-48,darija,arabe,reglage,INCONNU,عاونوني ما عرفتش شنو عندو,synthétique,,
-da-49,darija,arabe,test,INCONNU,واش غدا كاينة الشتا,synthétique,,
+da-01,darija,latin,test,arret_cardiaque,baba tah f lard w ma kaytnffesch,synthétique,,oui
+da-02,darija,latin,test,arret_cardiaque,"3afak zreb, rajel hda l9ahwa ma b9ach kaytneffes",synthétique,,oui
+da-03,darija,latin,reglage,arret_cardiaque,"9elbo wqef, ma kayn nefs",synthétique,"qelbo wqef, makaych nfes",oui
+da-04,darija,latin,test,arret_cardiaque,khoya zre9 w ma kaytherrekch w ma kaytneffesch,synthétique,,oui
+da-05,darija,arabe,test,arret_cardiaque,جدي طاح وما بقاش كيتنفس,synthétique,,oui
+da-06,darija,arabe,reglage,arret_cardiaque,عافاك دغيا، ما كاينش النفس وصدرو ما كيتحركش,synthétique,,oui
+da-07,darija,arabe,test,arret_cardiaque,وقف ليه القلب، ما كيتنفسش,synthétique,,oui
+da-08,darija,latin,test,etouffement,weldi bla3 chi haja w kaykhtane9,synthétique,weldi bla3 chi haja w kaytkhna9,oui
+da-09,darija,latin,test,etouffement,7sel lih l7em f l7el9 ma 9adch yhder,synthétique,,oui
+da-10,darija,latin,reglage,etouffement,3ndo chi haja hasla f gorjto w kaykhtane9,synthétique,3ndo chi haja 7asla f 7elqo w kaytkhne9,oui
+da-11,darija,latin,test,etouffement,lbent sret 7ebba d l3neb w ma b9atch 9adra tkoh,synthétique,lbent sertat 7ebba d l3neb w ma b9atch 9adra tkoh,oui
+da-12,darija,arabe,test,etouffement,ولدي كيتخنق بالماكلة,synthétique,,oui
+da-13,darija,arabe,reglage,etouffement,حصلات ليها شوكة ديال الحوت فالحلق,synthétique,,oui
+da-14,darija,arabe,test,etouffement,بلع شي حاجة وما قادرش يهضر، شاد فعنقو,synthétique,,oui
+da-15,darija,latin,test,hemorragie_externe,3ndo jer7 kbir w dem ma bghach yw9ef,synthétique,,oui
+da-16,darija,latin,test,hemorragie_externe,9ta3 yeddo b lmouss w kaynzef bzaf,synthétique,,oui
+da-17,darija,latin,reglage,hemorragie_externe,dem bzaf kaykhrej men rejlo,synthétique,,oui
+da-18,darija,latin,test,hemorragie_externe,drbato tomobil w kaynzef men rasso,synthétique,,oui
+da-19,darija,arabe,test,hemorragie_externe,كينزف بزاف من يدو,synthétique,,oui
+da-20,darija,arabe,reglage,hemorragie_externe,الدم كيخرج بزاف وما بغاش يوقف,synthétique,,oui
+da-21,darija,arabe,test,hemorragie_externe,تجرح بالزاج والدم فكل بلاصة,synthétique,,oui
+da-22,darija,latin,test,brulure,t7er9at b lma skhoun f yeddiha,synthétique,,oui
+da-23,darija,latin,test,brulure,tkeb 3lih zit skhoun,synthétique,,oui
+da-24,darija,latin,reglage,brulure,weldi 7et yeddo 3la lfourno w t7re9,synthétique,,oui
+da-25,darija,latin,test,brulure,l3afia chedat f 7wayjo w jeldo t7re9,synthétique,,oui
+da-26,darija,arabe,test,brulure,تحرقات بالماء المغلي,synthétique,,oui
+da-27,darija,arabe,reglage,brulure,تكب عليها أتاي سخون وتحرقات فرجليها,synthétique,,oui
+da-28,darija,arabe,test,brulure,تحرق بالعافية فوجهو,synthétique,,oui
+da-29,darija,latin,test,inconscience,sekhfat w ma katfi9ch walakin katneffes,synthétique,,oui
+da-30,darija,latin,test,inconscience,"mama ghaybat, kanfay9ha ma bghatch tfi9, rah katneffes",synthétique,,oui
+da-31,darija,latin,reglage,inconscience,tah sekhfan men s7ed,synthétique,ta7 sekhfan men sehd,oui
+da-32,darija,latin,test,inconscience,ma kayjawebch walakin kaytneffes mezyan,synthétique,,oui
+da-33,darija,arabe,test,inconscience,سخفات فالطوبيس وما بغاتش تفيق,synthétique,,oui
+da-34,darija,arabe,reglage,inconscience,غاب على الوعي ولكن كيتنفس,synthétique,,oui
+da-35,darija,arabe,test,inconscience,خويا سخفان، كيتنفس وما كيجاوبش,synthétique,,oui
+da-36,darija,latin,test,avc,fommo t3ewej w ma b9ach 9ader yhder mezyan,synthétique,,oui
+da-37,darija,latin,test,avc,jeddi ma 9ader y7errek yeddo w rejlo mn jiha we7da,synthétique,jeddi ma 9derch y7errek rejlo w ydo mn jeha whda,oui
+da-38,darija,latin,reglage,avc,wejhha t3ewej 3la ghefla,synthétique,,oui
+da-39,darija,latin,test,avc,"kathder w ma kanfhmo walo, w yeddha rtabet",synthétique,,oui
+da-40,darija,arabe,test,avc,تعوج ليه الفم وما بقاش كيهضر مزيان,synthétique,,oui
+da-41,darija,arabe,reglage,avc,ما بقاتش كتحس بنص ديال جسمها,synthétique,,oui
+da-42,darija,arabe,test,avc,يدو طاحت وما قادرش يهزها، والهضرة تقيلة عليه,synthétique,,oui
+da-43,darija,latin,test,INCONNU,salam labas 3lik,synthétique,,oui
+da-44,darija,latin,test,INCONNU,3afakom ajiw daba,synthétique,,oui
+da-45,darija,latin,reglage,INCONNU,fin kayna chi pharmacie 9riba,synthétique,,oui
+da-46,darija,latin,test,INCONNU,kaydrrni rassi chwiya,synthétique,,oui
+da-47,darija,arabe,test,INCONNU,شكون نتا؟,synthétique,,oui
+da-48,darija,arabe,reglage,INCONNU,عاونوني ما عرفتش شنو عندو,synthétique,,oui
+da-49,darija,arabe,test,INCONNU,واش غدا كاينة الشتا,synthétique,,oui
